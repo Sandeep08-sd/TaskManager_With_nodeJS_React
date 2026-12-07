@@ -1,0 +1,28 @@
+# --- Dependencies ---------------------------------------------------------
+# Never commit node_modules: it's huge, OS-specific, and fully reproducible
+# from package-lock.json via `npm ci`.
+node_modules/
+
+# --- Build output ---------------------------------------------------------
+# Generated files. The source is the truth; builds are recreated in CI/deploy.
+dist/
+build/
+coverage/
+
+# --- Secrets (SECURITY) ---------------------------------------------------
+# .env files hold DB passwords, JWT secrets and API keys. A secret that gets
+# committed must be treated as leaked, even if you delete it later, because
+# git history keeps it forever. Commit a `.env.example` with fake values instead.
+.env
+.env.*
+!.env.example
+
+# --- Logs & OS/editor noise ----------------------------------------------
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

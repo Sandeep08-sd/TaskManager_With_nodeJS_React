@@ -1,0 +1,304 @@
+<!doctype html>
+<!--
+  PROGRESS TRACKER (#chat_Start_01)
+  How tasks get marked done:
+    1. Claude marks a task done after reviewing your work: it adds `checked` to the
+       <input> and `data-done="YYYY-MM-DD"` to the <li>. This is the source of truth,
+       and it's saved in git.
+    2. You can also tick boxes in the browser. Those ticks are saved in this browser
+       only (localStorage) and shown with a dashed outline as "self-marked".
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <h1>TaskManager · Learning Tracker</h1>
+      <p class="sub">React + TypeScript → Node.js → PostgreSQL → Deployment &nbsp;·&nbsp; ref <code>#chat_Start_01</code></p>
+    </div>
+    <div class="overall">
+      <div class="ring" id="ring"><span id="overallPct">0%</span></div>
+      <div class="overall-text"><strong id="overallCount">0 / 0</strong><span>concepts done</span></div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="pending">Pending</button>
+      <button data-filter="done">Done</button>
+    </div>
+    <p class="next">Next up: <strong id="nextUp">—</strong></p>
+    <button id="resetLocal" class="ghost" title="Clear the ticks you made in this browser (Claude's ticks stay)">Reset my browser ticks</button>
+  </div>
+</header>
+
+<main>
+  <p class="legend">
+    <span class="lg lg-done">Done (reviewed)</span>
+    <span class="lg lg-self">Self-marked</span>
+    <span class="lg lg-next">Next up</span>
+    &nbsp;Tell Claude <code>done P1-05</code> to get a review and a permanent tick.
+  </p>
+
+  <!-- ============================ P0 ============================ -->
+  <section class="phase" data-phase="P0">
+    <header>
+      <h2><span class="pid">P0</span> Setup &amp; Tools</h2>
+      <p>A working dev environment and your first commit.</p>
+      <a class="guide" href="../docs/steps/P0-setup.md">Guide: docs/steps/P0-setup.md</a>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P0-01" data-done="2026-12-07"><label><input type="checkbox" checked><span class="tid">P0-01</span><span class="tt">Install Node.js LTS with nvm<small>Node vs npm vs nvm · why LTS</small></span></label></li>
+      <li class="task" data-id="P0-02"><label><input type="checkbox"><span class="tid">P0-02</span><span class="tt">Run your first JS file with Node<small>Runtime: Node vs browser</small></span></label></li>
+      <li class="task" data-id="P0-03"><label><input type="checkbox"><span class="tid">P0-03</span><span class="tt">VS Code setup: ESLint, Prettier, Error Lens, shortcuts</span></label></li>
+      <li class="task" data-id="P0-04"><label><input type="checkbox"><span class="tid">P0-04</span><span class="tt">Git essentials<small>status · add · commit · log · diff · staging area</small></span></label></li>
+      <li class="task" data-id="P0-05"><label><input type="checkbox"><span class="tid">P0-05</span><span class="tt">Make your first commit</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P1 ============================ -->
+  <section class="phase" data-phase="P1">
+    <header>
+      <h2><span class="pid">P1</span> Modern JavaScript Essentials</h2>
+      <p>The JavaScript that TypeScript and React are built on.</p>
+      <a class="guide" href="../docs/steps/P1-javascript.md">Guide: docs/steps/P1-javascript.md</a>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P1-01"><label><input type="checkbox"><span class="tid">P1-01</span><span class="tt">let, const (and why not var)</span></label></li>
+      <li class="task" data-id="P1-02"><label><input type="checkbox"><span class="tid">P1-02</span><span class="tt">Primitive vs reference types ⭐<small>Why React compares references</small></span></label></li>
+      <li class="task" data-id="P1-03"><label><input type="checkbox"><span class="tid">P1-03</span><span class="tt">Functions &amp; arrow functions<small>Functions as values / callbacks</small></span></label></li>
+      <li class="task" data-id="P1-04"><label><input type="checkbox"><span class="tid">P1-04</span><span class="tt">Template literals &amp; string methods</span></label></li>
+      <li class="task" data-id="P1-05"><label><input type="checkbox"><span class="tid">P1-05</span><span class="tt">Objects &amp; arrays basics</span></label></li>
+      <li class="task" data-id="P1-06"><label><input type="checkbox"><span class="tid">P1-06</span><span class="tt">Destructuring ⭐</span></label></li>
+      <li class="task" data-id="P1-07"><label><input type="checkbox"><span class="tid">P1-07</span><span class="tt">Spread &amp; rest ⭐<small>Shallow copies</small></span></label></li>
+      <li class="task" data-id="P1-08"><label><input type="checkbox"><span class="tid">P1-08</span><span class="tt">Array methods: map, filter, find, some, every ⭐</span></label></li>
+      <li class="task" data-id="P1-09"><label><input type="checkbox"><span class="tid">P1-09</span><span class="tt">reduce &amp; sort<small>sort mutates!</small></span></label></li>
+      <li class="task" data-id="P1-10"><label><input type="checkbox"><span class="tid">P1-10</span><span class="tt">Immutability ⭐⭐<small>Add / update / delete without mutating</small></span></label></li>
+      <li class="task" data-id="P1-11"><label><input type="checkbox"><span class="tid">P1-11</span><span class="tt">Truthy/falsy, optional chaining ?. and ??</span></label></li>
+      <li class="task" data-id="P1-12"><label><input type="checkbox"><span class="tid">P1-12</span><span class="tt">ES modules: import / export</span></label></li>
+      <li class="task" data-id="P1-13"><label><input type="checkbox"><span class="tid">P1-13</span><span class="tt">Classes &amp; this (reading level)</span></label></li>
+      <li class="task" data-id="P1-14"><label><input type="checkbox"><span class="tid">P1-14</span><span class="tt">Promises, async/await, try/catch ⭐</span></label></li>
+      <li class="task" data-id="P1-15"><label><input type="checkbox"><span class="tid">P1-15</span><span class="tt">fetch &amp; JSON<small>fetch doesn't throw on 404/500</small></span></label></li>
+      <li class="task project" data-id="P1-16"><label><input type="checkbox"><span class="tid">P1-16</span><span class="tt">🏁 Mini-project: work-item toolkit in JS</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P2 ============================ -->
+  <section class="phase" data-phase="P2">
+    <header>
+      <h2><span class="pid">P2</span> TypeScript Fundamentals</h2>
+      <p>Types that catch bugs before you run the code.</p>
+      <span class="guide pending">Guide written when you finish P1</span>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P2-01"><label><input type="checkbox"><span class="tid">P2-01</span><span class="tt">Why TypeScript: compile time vs runtime</span></label></li>
+      <li class="task" data-id="P2-02"><label><input type="checkbox"><span class="tid">P2-02</span><span class="tt">Running TS: tsc, tsx, tsconfig, strict mode</span></label></li>
+      <li class="task" data-id="P2-03"><label><input type="checkbox"><span class="tid">P2-03</span><span class="tt">Basic types &amp; type inference</span></label></li>
+      <li class="task" data-id="P2-04"><label><input type="checkbox"><span class="tid">P2-04</span><span class="tt">Arrays &amp; tuples</span></label></li>
+      <li class="task" data-id="P2-05"><label><input type="checkbox"><span class="tid">P2-05</span><span class="tt">Object types: type alias vs interface</span></label></li>
+      <li class="task" data-id="P2-06"><label><input type="checkbox"><span class="tid">P2-06</span><span class="tt">Optional &amp; readonly properties</span></label></li>
+      <li class="task" data-id="P2-07"><label><input type="checkbox"><span class="tid">P2-07</span><span class="tt">Union &amp; literal types ⭐<small>'New' | 'Active' | 'Closed'</small></span></label></li>
+      <li class="task" data-id="P2-08"><label><input type="checkbox"><span class="tid">P2-08</span><span class="tt">Narrowing: typeof, in, equality checks</span></label></li>
+      <li class="task" data-id="P2-09"><label><input type="checkbox"><span class="tid">P2-09</span><span class="tt">Discriminated unions &amp; exhaustive switch (never)</span></label></li>
+      <li class="task" data-id="P2-10"><label><input type="checkbox"><span class="tid">P2-10</span><span class="tt">Typing functions &amp; callbacks</span></label></li>
+      <li class="task" data-id="P2-11"><label><input type="checkbox"><span class="tid">P2-11</span><span class="tt">Generics ⭐<small>How useState&lt;T&gt; works</small></span></label></li>
+      <li class="task" data-id="P2-12"><label><input type="checkbox"><span class="tid">P2-12</span><span class="tt">Utility types: Partial, Pick, Omit, Record</span></label></li>
+      <li class="task" data-id="P2-13"><label><input type="checkbox"><span class="tid">P2-13</span><span class="tt">any vs unknown, type assertions (as)</span></label></li>
+      <li class="task" data-id="P2-14"><label><input type="checkbox"><span class="tid">P2-14</span><span class="tt">Enums vs union types</span></label></li>
+      <li class="task" data-id="P2-15"><label><input type="checkbox"><span class="tid">P2-15</span><span class="tt">Typing async code: Promise&lt;T&gt;</span></label></li>
+      <li class="task project" data-id="P2-16"><label><input type="checkbox"><span class="tid">P2-16</span><span class="tt">🏁 Mini-project: convert the toolkit to TS + workflow rules</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P3 ============================ -->
+  <section class="phase" data-phase="P3">
+    <header>
+      <h2><span class="pid">P3</span> React Fundamentals: components, props, state, hooks</h2>
+      <p>Think in components. Learn how state drives the UI.</p>
+      <a class="guide" href="../docs/steps/P3-react-setup.md">Guide (P3-02 ready): docs/steps/P3-react-setup.md</a>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P3-01"><label><input type="checkbox"><span class="tid">P3-01</span><span class="tt">What React is: declarative UI, components, SPA, virtual DOM</span></label></li>
+      <li class="task" data-id="P3-02"><label><input type="checkbox"><span class="tid">P3-02</span><span class="tt">Scaffold with Vite &amp; understand every file</span></label></li>
+      <li class="task" data-id="P3-03"><label><input type="checkbox"><span class="tid">P3-03</span><span class="tt">JSX rules</span></label></li>
+      <li class="task" data-id="P3-04"><label><input type="checkbox"><span class="tid">P3-04</span><span class="tt">Function components &amp; composition</span></label></li>
+      <li class="task" data-id="P3-05"><label><input type="checkbox"><span class="tid">P3-05</span><span class="tt">Props &amp; typing props ⭐</span></label></li>
+      <li class="task" data-id="P3-06"><label><input type="checkbox"><span class="tid">P3-06</span><span class="tt">The children prop</span></label></li>
+      <li class="task" data-id="P3-07"><label><input type="checkbox"><span class="tid">P3-07</span><span class="tt">Conditional rendering</span></label></li>
+      <li class="task" data-id="P3-08"><label><input type="checkbox"><span class="tid">P3-08</span><span class="tt">Rendering lists &amp; keys</span></label></li>
+      <li class="task" data-id="P3-09"><label><input type="checkbox"><span class="tid">P3-09</span><span class="tt">Handling events (typed)</span></label></li>
+      <li class="task" data-id="P3-10"><label><input type="checkbox"><span class="tid">P3-10</span><span class="tt">State with useState ⭐⭐</span></label></li>
+      <li class="task" data-id="P3-11"><label><input type="checkbox"><span class="tid">P3-11</span><span class="tt">How re-rendering works: state snapshots &amp; functional updates</span></label></li>
+      <li class="task" data-id="P3-12"><label><input type="checkbox"><span class="tid">P3-12</span><span class="tt">Updating arrays &amp; objects in state (immutability)</span></label></li>
+      <li class="task" data-id="P3-13"><label><input type="checkbox"><span class="tid">P3-13</span><span class="tt">Controlled forms &amp; validation</span></label></li>
+      <li class="task" data-id="P3-14"><label><input type="checkbox"><span class="tid">P3-14</span><span class="tt">Lifting state up: single source of truth</span></label></li>
+      <li class="task" data-id="P3-15"><label><input type="checkbox"><span class="tid">P3-15</span><span class="tt">Derived state: don't store what you can compute</span></label></li>
+      <li class="task" data-id="P3-16"><label><input type="checkbox"><span class="tid">P3-16</span><span class="tt">useEffect: dependencies &amp; cleanup</span></label></li>
+      <li class="task" data-id="P3-17"><label><input type="checkbox"><span class="tid">P3-17</span><span class="tt">"You might not need an effect"</span></label></li>
+      <li class="task" data-id="P3-18"><label><input type="checkbox"><span class="tid">P3-18</span><span class="tt">useRef</span></label></li>
+      <li class="task" data-id="P3-19"><label><input type="checkbox"><span class="tid">P3-19</span><span class="tt">Custom hooks</span></label></li>
+      <li class="task" data-id="P3-20"><label><input type="checkbox"><span class="tid">P3-20</span><span class="tt">useReducer</span></label></li>
+      <li class="task" data-id="P3-21"><label><input type="checkbox"><span class="tid">P3-21</span><span class="tt">Context API</span></label></li>
+      <li class="task" data-id="P3-22"><label><input type="checkbox"><span class="tid">P3-22</span><span class="tt">Styling with CSS Modules</span></label></li>
+      <li class="task project" data-id="P3-23"><label><input type="checkbox"><span class="tid">P3-23</span><span class="tt">🏁 Mini-project: work-item list with CRUD + filters</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P4 ============================ -->
+  <section class="phase" data-phase="P4">
+    <header>
+      <h2><span class="pid">P4</span> Building the Tracker UI</h2>
+      <p>From toy app to a real Jira/ADO-style frontend.</p>
+      <span class="guide pending">Guide written when you reach it</span>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P4-01"><label><input type="checkbox"><span class="tid">P4-01</span><span class="tt">React Router: routes, params, nested layouts</span></label></li>
+      <li class="task" data-id="P4-02"><label><input type="checkbox"><span class="tid">P4-02</span><span class="tt">Projects list page</span></label></li>
+      <li class="task" data-id="P4-03"><label><input type="checkbox"><span class="tid">P4-03</span><span class="tt">Work-item detail page</span></label></li>
+      <li class="task" data-id="P4-04"><label><input type="checkbox"><span class="tid">P4-04</span><span class="tt">Kanban board grouped by state</span></label></li>
+      <li class="task" data-id="P4-05"><label><input type="checkbox"><span class="tid">P4-05</span><span class="tt">Drag &amp; drop between columns</span></label></li>
+      <li class="task" data-id="P4-06"><label><input type="checkbox"><span class="tid">P4-06</span><span class="tt">Parent/child hierarchy (Epic → Feature → Story → Task)</span></label></li>
+      <li class="task" data-id="P4-07"><label><input type="checkbox"><span class="tid">P4-07</span><span class="tt">Refactor to feature-based folders</span></label></li>
+      <li class="task" data-id="P4-08"><label><input type="checkbox"><span class="tid">P4-08</span><span class="tt">Loading, empty &amp; error states, error boundaries</span></label></li>
+      <li class="task" data-id="P4-09"><label><input type="checkbox"><span class="tid">P4-09</span><span class="tt">Testing with Vitest + React Testing Library</span></label></li>
+      <li class="task" data-id="P4-10"><label><input type="checkbox"><span class="tid">P4-10</span><span class="tt">Performance: Profiler, memo, useMemo, useCallback</span></label></li>
+      <li class="task" data-id="P4-11"><label><input type="checkbox"><span class="tid">P4-11</span><span class="tt">Code splitting: lazy &amp; Suspense</span></label></li>
+      <li class="task" data-id="P4-12"><label><input type="checkbox"><span class="tid">P4-12</span><span class="tt">Accessibility: semantic HTML, keyboard, ARIA</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P5 ============================ -->
+  <section class="phase" data-phase="P5">
+    <header>
+      <h2><span class="pid">P5</span> Node.js &amp; REST API</h2>
+      <p>A layered, validated Express + TypeScript API.</p>
+      <span class="guide pending">Guide written when you reach it</span>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P5-01"><label><input type="checkbox"><span class="tid">P5-01</span><span class="tt">Node runtime &amp; the event loop</span></label></li>
+      <li class="task" data-id="P5-02"><label><input type="checkbox"><span class="tid">P5-02</span><span class="tt">npm, package.json, semver, lockfiles</span></label></li>
+      <li class="task" data-id="P5-03"><label><input type="checkbox"><span class="tid">P5-03</span><span class="tt">HTTP &amp; REST: methods, status codes, idempotency</span></label></li>
+      <li class="task" data-id="P5-04"><label><input type="checkbox"><span class="tid">P5-04</span><span class="tt">Express + TypeScript hello world</span></label></li>
+      <li class="task" data-id="P5-05"><label><input type="checkbox"><span class="tid">P5-05</span><span class="tt">Routing &amp; middleware</span></label></li>
+      <li class="task" data-id="P5-06"><label><input type="checkbox"><span class="tid">P5-06</span><span class="tt">Layered architecture: route → controller → service → repository</span></label></li>
+      <li class="task" data-id="P5-07"><label><input type="checkbox"><span class="tid">P5-07</span><span class="tt">Input validation with Zod</span></label></li>
+      <li class="task" data-id="P5-08"><label><input type="checkbox"><span class="tid">P5-08</span><span class="tt">Centralized error handling</span></label></li>
+      <li class="task" data-id="P5-09"><label><input type="checkbox"><span class="tid">P5-09</span><span class="tt">Config &amp; validated environment variables</span></label></li>
+      <li class="task" data-id="P5-10"><label><input type="checkbox"><span class="tid">P5-10</span><span class="tt">Structured logging</span></label></li>
+      <li class="task" data-id="P5-11"><label><input type="checkbox"><span class="tid">P5-11</span><span class="tt">API tests with Vitest + Supertest</span></label></li>
+      <li class="task" data-id="P5-12"><label><input type="checkbox"><span class="tid">P5-12</span><span class="tt">CORS &amp; calling the API from React</span></label></li>
+      <li class="task" data-id="P5-13"><label><input type="checkbox"><span class="tid">P5-13</span><span class="tt">Server state with TanStack Query</span></label></li>
+      <li class="task" data-id="P5-14"><label><input type="checkbox"><span class="tid">P5-14</span><span class="tt">API documentation (OpenAPI)</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P6 ============================ -->
+  <section class="phase" data-phase="P6">
+    <header>
+      <h2><span class="pid">P6</span> PostgreSQL &amp; Data Design</h2>
+      <p>Model the data properly, then make queries fast and safe.</p>
+      <span class="guide pending">Guide written when you reach it</span>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P6-01"><label><input type="checkbox"><span class="tid">P6-01</span><span class="tt">Install PostgreSQL (Docker or installer), psql / pgAdmin</span></label></li>
+      <li class="task" data-id="P6-02"><label><input type="checkbox"><span class="tid">P6-02</span><span class="tt">Relational modeling &amp; normalization: ER diagram</span></label></li>
+      <li class="task" data-id="P6-03"><label><input type="checkbox"><span class="tid">P6-03</span><span class="tt">Data types, primary keys, constraints</span></label></li>
+      <li class="task" data-id="P6-04"><label><input type="checkbox"><span class="tid">P6-04</span><span class="tt">Foreign keys &amp; relationships (1-many, many-many)</span></label></li>
+      <li class="task" data-id="P6-05"><label><input type="checkbox"><span class="tid">P6-05</span><span class="tt">SQL CRUD: SELECT, INSERT, UPDATE, DELETE</span></label></li>
+      <li class="task" data-id="P6-06"><label><input type="checkbox"><span class="tid">P6-06</span><span class="tt">Joins &amp; aggregation (GROUP BY)</span></label></li>
+      <li class="task" data-id="P6-07"><label><input type="checkbox"><span class="tid">P6-07</span><span class="tt">Migrations</span></label></li>
+      <li class="task" data-id="P6-08"><label><input type="checkbox"><span class="tid">P6-08</span><span class="tt">Connect Node with pg &amp; connection pooling</span></label></li>
+      <li class="task" data-id="P6-09"><label><input type="checkbox"><span class="tid">P6-09</span><span class="tt">Parameterized queries vs SQL injection</span></label></li>
+      <li class="task" data-id="P6-10"><label><input type="checkbox"><span class="tid">P6-10</span><span class="tt">Transactions &amp; ACID</span></label></li>
+      <li class="task" data-id="P6-11"><label><input type="checkbox"><span class="tid">P6-11</span><span class="tt">Indexes &amp; EXPLAIN ANALYZE</span></label></li>
+      <li class="task" data-id="P6-12"><label><input type="checkbox"><span class="tid">P6-12</span><span class="tt">Hierarchies with recursive CTEs</span></label></li>
+      <li class="task" data-id="P6-13"><label><input type="checkbox"><span class="tid">P6-13</span><span class="tt">Audit / history table</span></label></li>
+      <li class="task" data-id="P6-14"><label><input type="checkbox"><span class="tid">P6-14</span><span class="tt">Pagination: offset vs keyset</span></label></li>
+      <li class="task" data-id="P6-15"><label><input type="checkbox"><span class="tid">P6-15</span><span class="tt">The N+1 query problem</span></label></li>
+      <li class="task" data-id="P6-16"><label><input type="checkbox"><span class="tid">P6-16</span><span class="tt">Raw SQL vs query builder vs ORM: write an ADR</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P7 ============================ -->
+  <section class="phase" data-phase="P7">
+    <header>
+      <h2><span class="pid">P7</span> Authentication &amp; Security</h2>
+      <p>Who are you, what are you allowed to do, and the OWASP Top 10.</p>
+      <a class="guide" href="../docs/03-security.md">Checklist: docs/03-security.md</a>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P7-01"><label><input type="checkbox"><span class="tid">P7-01</span><span class="tt">Authentication vs authorization</span></label></li>
+      <li class="task" data-id="P7-02"><label><input type="checkbox"><span class="tid">P7-02</span><span class="tt">Password hashing: argon2 / bcrypt</span></label></li>
+      <li class="task" data-id="P7-03"><label><input type="checkbox"><span class="tid">P7-03</span><span class="tt">Sessions vs JWT</span></label></li>
+      <li class="task" data-id="P7-04"><label><input type="checkbox"><span class="tid">P7-04</span><span class="tt">Register &amp; login flow</span></label></li>
+      <li class="task" data-id="P7-05"><label><input type="checkbox"><span class="tid">P7-05</span><span class="tt">httpOnly secure cookies &amp; CSRF</span></label></li>
+      <li class="task" data-id="P7-06"><label><input type="checkbox"><span class="tid">P7-06</span><span class="tt">Protected routes (API + React)</span></label></li>
+      <li class="task" data-id="P7-07"><label><input type="checkbox"><span class="tid">P7-07</span><span class="tt">RBAC: project membership &amp; roles</span></label></li>
+      <li class="task" data-id="P7-08"><label><input type="checkbox"><span class="tid">P7-08</span><span class="tt">helmet, rate limiting, body limits</span></label></li>
+      <li class="task" data-id="P7-09"><label><input type="checkbox"><span class="tid">P7-09</span><span class="tt">XSS &amp; sanitizing rich text</span></label></li>
+      <li class="task" data-id="P7-10"><label><input type="checkbox"><span class="tid">P7-10</span><span class="tt">OWASP Top 10 review of the app</span></label></li>
+      <li class="task" data-id="P7-11"><label><input type="checkbox"><span class="tid">P7-11</span><span class="tt">Dependency security: npm audit, Dependabot</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P8 ============================ -->
+  <section class="phase" data-phase="P8">
+    <header>
+      <h2><span class="pid">P8</span> Deployment &amp; DevOps</h2>
+      <p>Ship it, keep it running, and recover when it breaks.</p>
+      <span class="guide pending">Guide written when you reach it</span>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P8-01"><label><input type="checkbox"><span class="tid">P8-01</span><span class="tt">Environments: dev / staging / prod</span></label></li>
+      <li class="task" data-id="P8-02"><label><input type="checkbox"><span class="tid">P8-02</span><span class="tt">Production build of React</span></label></li>
+      <li class="task" data-id="P8-03"><label><input type="checkbox"><span class="tid">P8-03</span><span class="tt">Docker basics: Dockerfile for the API</span></label></li>
+      <li class="task" data-id="P8-04"><label><input type="checkbox"><span class="tid">P8-04</span><span class="tt">docker-compose: client + API + Postgres</span></label></li>
+      <li class="task" data-id="P8-05"><label><input type="checkbox"><span class="tid">P8-05</span><span class="tt">CI with GitHub Actions: lint, test, build</span></label></li>
+      <li class="task" data-id="P8-06"><label><input type="checkbox"><span class="tid">P8-06</span><span class="tt">Hosting options compared (cost, effort, scale)</span></label></li>
+      <li class="task" data-id="P8-07"><label><input type="checkbox"><span class="tid">P8-07</span><span class="tt">Deploy the frontend (static host / CDN)</span></label></li>
+      <li class="task" data-id="P8-08"><label><input type="checkbox"><span class="tid">P8-08</span><span class="tt">Deploy the API + managed PostgreSQL</span></label></li>
+      <li class="task" data-id="P8-09"><label><input type="checkbox"><span class="tid">P8-09</span><span class="tt">Custom domain &amp; HTTPS</span></label></li>
+      <li class="task" data-id="P8-10"><label><input type="checkbox"><span class="tid">P8-10</span><span class="tt">Health checks, logs, monitoring, error tracking</span></label></li>
+      <li class="task" data-id="P8-11"><label><input type="checkbox"><span class="tid">P8-11</span><span class="tt">Backups &amp; a restore drill</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ============================ P9 ============================ -->
+  <section class="phase" data-phase="P9">
+    <header>
+      <h2><span class="pid">P9</span> Mastery Topics</h2>
+      <p>What separates senior engineers: scale, real-time and system design.</p>
+      <span class="guide pending">Pick in any order</span>
+      <div class="bar"><span></span></div><span class="count"></span>
+    </header>
+    <ol>
+      <li class="task" data-id="P9-01"><label><input type="checkbox"><span class="tid">P9-01</span><span class="tt">Real-time board updates with WebSockets</span></label></li>
+      <li class="task" data-id="P9-02"><label><input type="checkbox"><span class="tid">P9-02</span><span class="tt">Caching with Redis</span></label></li>
+      <li class="task" data-id="P9-03"><label><input type="checkbox"><span class="tid">P9-03</span><span class="tt">Background jobs &amp; queues (notifications, emails)</span></label></li>
+      <li class="task" data-id="P9-04"><label><input type="checkbox"><span class="tid">P9-04</span><span class="tt">Full-text search in PostgreSQL</span></label></li>
+      <li class="task" data-id="P9-05"><label><input type="checkbox"><span class="tid">P9-05</span><span class="tt">Multi-tenancy (organizations)</span></label></li>
+      <li class="task" data-id="P9-06"><label><input type="checkbox"><span class="tid">P9-06</span><span class="tt">Horizontal scaling &amp; load balancing</span></label></li>
+      <li class="task" data-id="P9-07"><label><input type="checkbox"><span class="tid">P9-07</span><span class="tt">System design: a tracker for 1M users</span></label></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">Tick boxes yourself to self-assess. Ticks with a date were reviewed by Claude.</footer>
+<script src="tracker.js"></script>
+</body>
+</html>
