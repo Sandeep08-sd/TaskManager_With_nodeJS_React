@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TaskManager Tool
 
 A work-item tracker in the style of Jira and Azure DevOps Boards. I'm building it to learn
@@ -33,3 +34,7 @@ TaskManager_Tool/
 ## Why a monorepo (client + server in one repo)?
 
 See [docs/adr/0001-monorepo-structure.md](docs/adr/0001-monorepo-structure.md).
+=======
+# TaskManager_With_nodeJS_React
+Learning project made with nodejs, TypeScript, React+Vite, PostgreSQL
+>>>>>>> cfe47c750a2b82398026d083b925d924e0422014
