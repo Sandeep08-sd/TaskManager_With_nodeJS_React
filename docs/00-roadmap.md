@@ -11,12 +11,12 @@ the final app.
 | Phase | Topic | Where you write code | Outcome |
 |---|---|---|---|
 | **P0** | Setup & tools (Node, VS Code, Git) | — | Working dev environment, first commit |
-| **P1** | Modern JavaScript essentials | `playground/js/` | Can read and write modern JS that React relies on |
-| **P2** | TypeScript fundamentals | `playground/ts/` | A typed `WorkItem` domain module with workflow rules |
-| **P3** | React fundamentals: components, props, state, hooks | `client/` | Work-item list with create/edit/delete/filter |
+| **P1** | Modern JavaScript essentials | `learning/p1-javascript/` | Can read and write modern JS that React relies on |
+| **P2** | TypeScript fundamentals | `learning/p2-typescript/` | A typed `WorkItem` domain module with workflow rules |
+| **P3** | React fundamentals: components, props, state, hooks | `learning/p3-react/` → then `client/` | Work-item list with create/edit/delete/filter |
 | **P4** | Building the tracker UI | `client/` | Routing, Kanban board, drag & drop, tests, performance |
-| **P5** | Node.js + REST API (Express + TS) | `server/` | Layered API, validation, error handling, React connected |
-| **P6** | PostgreSQL & data design | `server/db/` | Real schema, migrations, optimized queries |
+| **P5** | Node.js + REST API (Express + TS) | `learning/p5-node/` → then `server/` | Layered API, validation, error handling, React connected |
+| **P6** | PostgreSQL & data design | `learning/p6-sql/` → then `server/db/` | Real schema, migrations, optimized queries |
 | **P7** | Authentication & security | everywhere | Login, roles, OWASP hardening |
 | **P8** | Deployment & DevOps | Docker, CI | Live app on the internet |
 | **P9** | Mastery topics | — | Real-time, caching, jobs, search, system design |

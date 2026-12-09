@@ -34,14 +34,14 @@ npm -v
 
 ## P0-02 · Run your first JavaScript file with Node
 
-Create `playground/js/hello.js`:
+Create `learning/p0-setup/hello.js`:
 ```js
 const name = "Kiran";
 console.log(`Hello ${name}, Node version is ${process.version}`);
 ```
 Run it from the repo root:
 ```powershell
-node playground/js/hello.js
+node learning/p0-setup/hello.js
 ```
 
 **Learn:** `process` exists only in Node. In a browser you'd have `window` and `document`

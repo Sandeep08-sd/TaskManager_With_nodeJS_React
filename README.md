@@ -9,7 +9,7 @@ full-stack development from the ground up: **React + TypeScript → Node.js → 
 ```
 TaskManager_Tool/
 ├── progress/          📊 Progress tracker: open index.html in a browser
-├── playground/        Practice code for JavaScript (P1) and TypeScript (P2)
+├── learning/          Concept exercises for every phase (the real app lives in client/ and server/)
 ├── client/            React + TypeScript frontend (Vite)         → Phase 3–4
 ├── server/            Node.js + TypeScript REST API (Express)    → Phase 5
 │   └── db/            SQL migrations and seed data (PostgreSQL)  → Phase 6

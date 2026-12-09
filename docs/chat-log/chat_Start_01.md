@@ -55,4 +55,4 @@ project started. Claude will read this file.
 - `docs/adr/0001-monorepo-structure.md`
 - `docs/steps/P0-setup.md`, `P1-javascript.md`, `P3-react-setup.md`
 - `progress/index.html`, `styles.css`, `tracker.js`
-- `client/LEARNING.md`, `server/README.md`, `playground/README.md`
+- `client/LEARNING.md`, `server/README.md`, `learning/README.md`

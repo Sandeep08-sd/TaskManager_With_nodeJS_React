@@ -1,13 +1,13 @@
 # Phase 1: Modern JavaScript Essentials
 
-Tasks: **P1-01 → P1-16**. Write all code in `playground/js/` and run it with `node <file>`.
+Tasks: **P1-01 → P1-16**. Write all code in `learning/p1-javascript/` and run it with `node <file>`.
 
 **Why JavaScript before TypeScript and React?** TypeScript is JavaScript *plus types*. Every
 TS file is JS once the types are removed. React is "just JavaScript": components are
 functions, and props are objects. Most React confusion is really JS confusion
 (references, immutability, `map`, destructuring). Master these and React becomes easy.
 
-Suggested files: one per concept, e.g. `playground/js/01-variables.js`, `02-references.js`...
+Suggested files: one per concept, e.g. `learning/p1-javascript/01-variables.js`, `02-references.js`...
 
 ---
 
@@ -127,7 +127,7 @@ const pts2 = 0 ?? 5;  // 0  ✅
 ```
 
 ## P1-12 · Modules: `import` / `export`
-Add `"type": "module"` to a `playground/js/package.json`, or name files `.mjs`.
+Add `"type": "module"` to a `learning/p1-javascript/package.json`, or name files `.mjs`.
 ```js
 // workItems.js
 export const STATES = ["New", "Active", "Resolved", "Closed"];
@@ -172,7 +172,7 @@ JSON.stringify({ a: 1 }); JSON.parse('{"a":1}');
 (Top-level `await` works in ES modules.)
 
 ## P1-16 · 🏁 Mini-project: work-item toolkit (JavaScript)
-Create `playground/js/toolkit/` with:
+Create `learning/p1-javascript/toolkit/` with:
 - `data.js`: 8 work items `{ id, title, type, state, priority, points, assignee? }`
 - `workItems.js`: export pure functions (no mutation!):
   `addItem`, `updateItem(items, id, changes)`, `removeItem`, `filterBy(items, { state, type, assignee })`,
