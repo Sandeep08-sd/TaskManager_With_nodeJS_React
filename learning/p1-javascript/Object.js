@@ -21,4 +21,14 @@ let intro= function(){
 objs.introduction = intro;
 console.log("After adding function ",objs);
 console.log(objs.introduction())
-// Array 
+// Array Basics
+let arrays =[1,2,3,4,5]
+console.log(arrays)
+arrays.push(100)
+console.log(arrays)
+arrays.pop()
+console.log(arrays)
+console.log(arrays.unshift(100))
+console.log(arrays)
+const arrays1 = arrays.map((price)=> price-0.1)
+
