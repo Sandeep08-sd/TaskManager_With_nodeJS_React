@@ -102,6 +102,11 @@ ol { list-style: none; margin: 0; padding: 6px 0; }
 .task.done.reviewed { background: var(--done-soft); }
 .task.done.self-marked label { outline: 2px dashed var(--done); outline-offset: -4px; border-radius: 6px; }
 .task[data-done] .tt::after { content: "✔ reviewed " attr(data-done); display: block; font-size: 0.75rem; color: var(--done); text-decoration: none; }
+/* Review feedback on a task that isn't done yet */
+.lg-note::before { background: transparent; border: 2px solid var(--next); }
+.task[data-note]:not(.done) .tt::after { content: "↻ " attr(data-note); display: block; font-size: 0.78rem; color: var(--next); }
+.task[data-note]:not(.done) { background: color-mix(in srgb, var(--next) 7%, transparent); }
+
 .task.next-up { box-shadow: inset 4px 0 0 var(--next); }
 .task.next-up .tid { color: var(--next); font-weight: 700; }
 

@@ -1,0 +1,148 @@
+/* Shared stylesheet for concept-note pages (docs/concepts/*.html) */
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #1c2030;
+  --muted: #667085;
+  --border: #e3e6ef;
+  --accent: #3b5bdb;
+  --accent-soft: #e7ecff;
+  --code-bg: #f1f3f9;
+  --why: #3b5bdb;
+  --why-soft: #eef2ff;
+  --edge: #e8590c;
+  --edge-soft: #fff4e6;
+  --hit: #c2255c;
+  --hit-soft: #fff0f6;
+  --tip: #2f9e44;
+  --tip-soft: #ebfbee;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141c;
+    --card: #1b1e29;
+    --text: #e6e8f0;
+    --muted: #98a0b3;
+    --border: #2b3040;
+    --accent: #7c93ff;
+    --accent-soft: #252c4a;
+    --code-bg: #141722;
+    --why: #91a7ff;
+    --why-soft: #1e2440;
+    --edge: #ffa94d;
+    --edge-soft: #2e2318;
+    --hit: #f783ac;
+    --hit-soft: #2d1a24;
+    --tip: #69db7c;
+    --tip-soft: #1a2b1e;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  font: 15.5px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: var(--accent); }
+
+/* ---------- Layout: sidebar + content ---------- */
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1200px; margin: 0 auto; gap: 24px; padding: 0 20px; }
+.toc {
+  position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto;
+  padding: 20px 0 40px; font-size: 0.88rem;
+}
+.toc h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 18px 0 6px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; gap: 8px; padding: 4px 8px; border-radius: 6px; text-decoration: none; color: var(--text); }
+.toc a:hover { background: var(--accent-soft); }
+.toc .tid { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: 0.8rem; min-width: 44px; }
+.toc .back { display: inline-block; margin-bottom: 8px; font-size: 0.85rem; }
+
+main { padding: 20px 0 60px; min-width: 0; }
+
+/* ---------- Header ---------- */
+.hero { padding: 8px 0 12px; }
+.hero h1 { margin: 0 0 4px; font-size: 1.7rem; }
+.hero p { margin: 4px 0; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; font-size: 0.82rem; }
+.legend span { padding: 2px 10px; border-radius: 99px; border: 1px solid var(--border); }
+.legend .l-why { color: var(--why); background: var(--why-soft); }
+.legend .l-edge { color: var(--edge); background: var(--edge-soft); }
+.legend .l-hit { color: var(--hit); background: var(--hit-soft); }
+.legend .l-tip { color: var(--tip); background: var(--tip-soft); }
+
+.phase-title { margin: 36px 0 4px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+.phase-title .pid { background: var(--accent); color: #fff; font-size: 0.8rem; padding: 2px 8px; border-radius: 6px; }
+.phase-sub { margin: 0 0 12px; color: var(--muted); }
+
+/* ---------- Concept card ---------- */
+.concept { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin: 16px 0; }
+.concept > header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.concept h3 { margin: 0; font-size: 1.15rem; }
+.concept .id { font: 0.8rem ui-monospace, Consolas, monospace; color: var(--muted); background: var(--code-bg); padding: 2px 8px; border-radius: 6px; }
+.concept .star { color: #f59f00; font-size: 0.85rem; }
+.concept .lead { margin: 4px 0 12px; color: var(--muted); }
+.concept h4 { margin: 18px 0 6px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+
+/* Callouts */
+.box { border-left: 4px solid; border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 12px 0; }
+.box > strong:first-child { display: block; margin-bottom: 2px; font-size: 0.85rem; }
+.box p { margin: 4px 0; }
+.box ul { margin: 4px 0; padding-left: 20px; }
+.box li { margin: 4px 0; }
+.why  { border-color: var(--why);  background: var(--why-soft); }
+.why  > strong:first-child { color: var(--why); }
+.edge { border-color: var(--edge); background: var(--edge-soft); }
+.edge > strong:first-child { color: var(--edge); }
+.hit  { border-color: var(--hit);  background: var(--hit-soft); }
+.hit  > strong:first-child { color: var(--hit); }
+.tip  { border-color: var(--tip);  background: var(--tip-soft); }
+.tip  > strong:first-child { color: var(--tip); }
+
+/* Code */
+code { font: 0.88em ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; margin: 8px 0; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: 0.85rem; }
+pre .c { color: var(--muted); font-style: italic; }   /* comment */
+pre .ok { color: var(--tip); }                        /* good result */
+pre .bad { color: var(--hit); }                       /* bad result */
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 0.9rem; }
+th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code-bg); font-weight: 600; }
+
+/* Two columns: bad vs good */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vs > div > span { font-size: 0.8rem; font-weight: 600; }
+.vs .label-bad { color: var(--hit); }
+.vs .label-good { color: var(--tip); }
+
+/* Git flow diagram */
+.flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; font-size: 0.85rem; }
+.flow .stage { border: 1px solid var(--border); background: var(--code-bg); border-radius: 8px; padding: 8px 12px; text-align: center; }
+.flow .stage b { display: block; }
+.flow .arrow { color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+
+.foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; max-height: none; padding-bottom: 0; }
+  .toc ol { columns: 2; }
+  .vs { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .toc ol { columns: 1; }
+  .concept { padding: 16px; }
+}

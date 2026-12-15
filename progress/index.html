@@ -43,6 +43,7 @@
     <span class="lg lg-done">Done (reviewed)</span>
     <span class="lg lg-self">Self-marked</span>
     <span class="lg lg-next">Next up</span>
+    <span class="lg lg-note">Reviewed: needs a fix</span>
     &nbsp;Tell Claude <code>done P1-05</code> to get a review and a permanent tick.
   </p>
 
@@ -72,21 +73,21 @@
       <div class="bar"><span></span></div><span class="count"></span>
     </header>
     <ol>
-      <li class="task" data-id="P1-01"><label><input type="checkbox"><span class="tid">P1-01</span><span class="tt">let, const (and why not var)</span></label></li>
-      <li class="task" data-id="P1-02"><label><input type="checkbox"><span class="tid">P1-02</span><span class="tt">Primitive vs reference types ⭐<small>Why React compares references</small></span></label></li>
-      <li class="task" data-id="P1-03"><label><input type="checkbox"><span class="tid">P1-03</span><span class="tt">Functions &amp; arrow functions<small>Functions as values / callbacks</small></span></label></li>
-      <li class="task" data-id="P1-04"><label><input type="checkbox"><span class="tid">P1-04</span><span class="tt">Template literals &amp; string methods</span></label></li>
-      <li class="task" data-id="P1-05"><label><input type="checkbox"><span class="tid">P1-05</span><span class="tt">Objects &amp; arrays basics</span></label></li>
-      <li class="task" data-id="P1-06"><label><input type="checkbox"><span class="tid">P1-06</span><span class="tt">Destructuring ⭐</span></label></li>
-      <li class="task" data-id="P1-07"><label><input type="checkbox"><span class="tid">P1-07</span><span class="tt">Spread &amp; rest ⭐<small>Shallow copies</small></span></label></li>
-      <li class="task" data-id="P1-08"><label><input type="checkbox"><span class="tid">P1-08</span><span class="tt">Array methods: map, filter, find, some, every ⭐</span></label></li>
-      <li class="task" data-id="P1-09"><label><input type="checkbox"><span class="tid">P1-09</span><span class="tt">reduce &amp; sort<small>sort mutates!</small></span></label></li>
-      <li class="task" data-id="P1-10"><label><input type="checkbox"><span class="tid">P1-10</span><span class="tt">Immutability ⭐⭐<small>Add / update / delete without mutating</small></span></label></li>
-      <li class="task" data-id="P1-11"><label><input type="checkbox"><span class="tid">P1-11</span><span class="tt">Truthy/falsy, optional chaining ?. and ??</span></label></li>
-      <li class="task" data-id="P1-12"><label><input type="checkbox"><span class="tid">P1-12</span><span class="tt">ES modules: import / export</span></label></li>
-      <li class="task" data-id="P1-13"><label><input type="checkbox"><span class="tid">P1-13</span><span class="tt">Classes &amp; this (reading level)</span></label></li>
-      <li class="task" data-id="P1-14"><label><input type="checkbox"><span class="tid">P1-14</span><span class="tt">Promises, async/await, try/catch ⭐</span></label></li>
-      <li class="task" data-id="P1-15"><label><input type="checkbox"><span class="tid">P1-15</span><span class="tt">fetch &amp; JSON<small>fetch doesn't throw on 404/500</small></span></label></li>
+      <li class="task" data-id="P1-01" data-done="2026-12-13"><label><input type="checkbox" checked><span class="tid">P1-01</span><span class="tt">let, const (and why not var)</span></label></li>
+      <li class="task" data-id="P1-02" data-done="2026-12-15"><label><input type="checkbox" checked><span class="tid">P1-02</span><span class="tt">Primitive vs reference types ⭐<small>Why React compares references</small></span></label></li>
+      <li class="task" data-id="P1-03" data-done="2026-12-13"><label><input type="checkbox" checked><span class="tid">P1-03</span><span class="tt">Functions &amp; arrow functions<small>Functions as values / callbacks</small></span></label></li>
+      <li class="task" data-id="P1-04" data-done="2026-12-13"><label><input type="checkbox" checked><span class="tid">P1-04</span><span class="tt">Template literals &amp; string methods</span></label></li>
+      <li class="task" data-id="P1-05" data-done="2026-12-13"><label><input type="checkbox" checked><span class="tid">P1-05</span><span class="tt">Objects &amp; arrays basics</span></label></li>
+      <li class="task" data-id="P1-06" data-done="2026-12-13"><label><input type="checkbox" checked><span class="tid">P1-06</span><span class="tt">Destructuring ⭐</span></label></li>
+      <li class="task" data-id="P1-07" data-done="2026-12-15"><label><input type="checkbox" checked><span class="tid">P1-07</span><span class="tt">Spread &amp; rest ⭐<small>Shallow copies</small></span></label></li>
+      <li class="task" data-id="P1-08" data-done="2026-12-13"><label><input type="checkbox" checked><span class="tid">P1-08</span><span class="tt">Array methods: map, filter, find, some, every ⭐</span></label></li>
+      <li class="task" data-id="P1-09" data-done="2026-12-14"><label><input type="checkbox" checked><span class="tid">P1-09</span><span class="tt">reduce &amp; sort<small>sort mutates!</small></span></label></li>
+      <li class="task" data-id="P1-10" data-note="Review: freeze never throws here (the file is CommonJS, sloppy mode). Explain why, then make it throw"><label><input type="checkbox"><span class="tid">P1-10</span><span class="tt">Immutability ⭐⭐<small>Add / update / delete without mutating</small></span></label></li>
+      <li class="task" data-id="P1-11" data-done="2026-12-14"><label><input type="checkbox" checked><span class="tid">P1-11</span><span class="tt">Truthy/falsy, optional chaining ?. and ??</span></label></li>
+      <li class="task" data-id="P1-12" data-done="2026-12-14"><label><input type="checkbox" checked><span class="tid">P1-12</span><span class="tt">ES modules: import / export</span></label></li>
+      <li class="task" data-id="P1-13" data-note="Review: add WorkItem / Bug extends, NotFoundError extends Error, and the this-puzzle from Object.js"><label><input type="checkbox"><span class="tid">P1-13</span><span class="tt">Classes &amp; this (reading level)</span></label></li>
+      <li class="task" data-id="P1-14" data-note="Review: add Promise.all vs sequential await, timed with console.time"><label><input type="checkbox"><span class="tid">P1-14</span><span class="tt">Promises, async/await, try/catch ⭐</span></label></li>
+      <li class="task" data-id="P1-15" data-note="Review: add a POST request and JSON.stringify / parse round-trip"><label><input type="checkbox"><span class="tid">P1-15</span><span class="tt">fetch &amp; JSON<small>fetch doesn't throw on 404/500</small></span></label></li>
       <li class="task project" data-id="P1-16"><label><input type="checkbox"><span class="tid">P1-16</span><span class="tt">🏁 Mini-project: work-item toolkit in JS</span></label></li>
     </ol>
   </section>
