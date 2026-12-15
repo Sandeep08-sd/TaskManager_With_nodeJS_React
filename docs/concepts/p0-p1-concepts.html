@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P0–P1 Concept Notes</title>
+  <link rel="stylesheet" href="concepts.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- ======================= SIDEBAR ======================= -->
+<nav class="toc" aria-label="Contents">
+  <a class="back" href="../../progress/index.html">← Progress tracker</a>
+  <h2>P0 · Setup &amp; tools</h2>
+  <ol>
+    <li><a href="#P0-01"><span class="tid">P0-01</span>Node, npm, nvm, LTS</a></li>
+    <li><a href="#P0-02"><span class="tid">P0-02</span>Runtime: Node vs browser</a></li>
+    <li><a href="#P0-03"><span class="tid">P0-03</span>VS Code setup</a></li>
+    <li><a href="#P0-04"><span class="tid">P0-04</span>Git essentials</a></li>
+    <li><a href="#P0-05"><span class="tid">P0-05</span>First commit &amp; push</a></li>
+  </ol>
+  <h2>P1 · Modern JavaScript</h2>
+  <ol>
+    <li><a href="#P1-01"><span class="tid">P1-01</span>let, const, var</a></li>
+    <li><a href="#P1-02"><span class="tid">P1-02</span>Primitive vs reference ⭐</a></li>
+    <li><a href="#P1-03"><span class="tid">P1-03</span>Functions &amp; arrows</a></li>
+    <li><a href="#P1-04"><span class="tid">P1-04</span>Template literals &amp; strings</a></li>
+    <li><a href="#P1-05"><span class="tid">P1-05</span>Objects &amp; arrays</a></li>
+    <li><a href="#P1-06"><span class="tid">P1-06</span>Destructuring ⭐</a></li>
+    <li><a href="#P1-07"><span class="tid">P1-07</span>Spread &amp; rest ⭐</a></li>
+    <li><a href="#P1-08"><span class="tid">P1-08</span>map, filter, find… ⭐</a></li>
+    <li><a href="#P1-09"><span class="tid">P1-09</span>reduce &amp; sort</a></li>
+    <li><a href="#P1-10"><span class="tid">P1-10</span>Immutability ⭐⭐</a></li>
+    <li><a href="#P1-11"><span class="tid">P1-11</span>Truthy/falsy, ?. ??</a></li>
+    <li><a href="#P1-12"><span class="tid">P1-12</span>import / export</a></li>
+    <li><a href="#P1-13"><span class="tid">P1-13</span>Classes &amp; this</a></li>
+    <li><a href="#P1-14"><span class="tid">P1-14</span>Promises &amp; async ⭐</a></li>
+    <li><a href="#P1-15"><span class="tid">P1-15</span>fetch &amp; JSON</a></li>
+    <li><a href="#P1-16"><span class="tid">P1-16</span>🏁 Mini-project</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Concept Notes · P0 &amp; P1</h1>
+  <p>Every concept from the tracker, with <b>why</b> it matters, a runnable <b>example</b>, and the <b>edge cases</b> that cause real bugs.</p>
+  <p>Ref <code>#chat_Start_01</code> · Use it as a cheat sheet, and as your answer key for the "Check yourself" questions.</p>
+  <div class="legend">
+    <span class="l-why">💡 Why it matters</span>
+    <span class="l-edge">⚠️ Edge cases / gotchas</span>
+    <span class="l-hit">🐞 You hit this (from your reviews)</span>
+    <span class="l-tip">✅ Senior tip</span>
+  </div>
+</header>
+
+<!-- =========================================================
+     PHASE 0
+     ========================================================= -->
+<h2 class="phase-title"><span class="pid">P0</span> Setup &amp; Tools</h2>
+<p class="phase-sub">The environment every later phase depends on.</p>
+
+<!-- P0-01 -->
+<article class="concept" id="P0-01">
+  <header><span class="id">P0-01</span><h3>Node.js, npm, nvm, and why LTS</h3></header>
+  <p class="lead">Three different tools that are easy to confuse.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Tool</th><th>What it is</th><th>Analogy</th></tr>
+    <tr><td><b>Node.js</b></td><td>A <i>runtime</i>: runs JavaScript outside the browser (V8 engine + system APIs)</td><td>The .NET runtime / JVM</td></tr>
+    <tr><td><b>npm</b></td><td>Package manager: downloads libraries into <code>node_modules/</code>, runs scripts</td><td>NuGet / Maven</td></tr>
+    <tr><td><b>nvm</b></td><td>Version manager: installs several Node versions side by side and switches between them</td><td>Multiple SDKs + a switch</td></tr>
+  </table></div>
+  <pre><code>nvm list available        <span class="c"># see LTS versions</span>
+nvm install lts
+nvm use 26.14.0           <span class="c"># admin terminal on Windows</span>
+node -v                   <span class="c"># v26.14.0</span>
+npm -v                    <span class="c"># 11.x</span></code></pre>
+  <div class="box why"><strong>💡 Why LTS</strong>
+    <p>Even-numbered versions become <b>LTS</b> (Long Term Support) with about 30 months of security fixes. Hosting providers and libraries test against LTS. Odd versions (25, 27) are short-lived experiments.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><b>nvm-windows</b> needs an <b>admin</b> terminal for <code>nvm use</code>, because it switches a system symlink.</li>
+    <li>After installing, <b>open a new terminal</b>. Old terminals keep the old PATH.</li>
+    <li>Don't install Node from the .msi <i>and</i> use nvm. Two Node installs fight over PATH.</li>
+    <li>Different projects may need different Node versions. Record yours in <code>package.json</code> → <code>"engines": { "node": "&gt;=24" }</code>.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p>nvm-windows 1.1.10 crashed with <code>index out of range [3] with length 3</code>. That was a bug in the old nvm itself. Upgrading nvm fixed it. Lesson: when a <i>tool</i> crashes with a stack trace from its own source code, suspect the tool version before your own setup.</p></div>
+</article>
+
+<!-- P0-02 -->
+<article class="concept" id="P0-02">
+  <header><span class="id">P0-02</span><h3>Running JS with Node · runtime: Node vs browser</h3></header>
+  <p class="lead">Same language, different "world" of built-in objects.</p>
+  <pre><code><span class="c">// learning/p0-setup/hello.js</span>
+const name = "Sandeep";
+console.log(`Hello ${name}, Node version is ${process.version}`);</code></pre>
+  <pre><code>node learning/p0-setup/hello.js</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>Available in</th><th>Globals</th></tr>
+    <tr><td>Browser only</td><td><code>window</code>, <code>document</code>, <code>localStorage</code>, DOM events</td></tr>
+    <tr><td>Node only</td><td><code>process</code>, <code>require</code> / <code>__dirname</code> (CommonJS), <code>fs</code>, <code>http</code> modules</td></tr>
+    <tr><td>Both</td><td><code>console</code>, <code>setTimeout</code>, <code>fetch</code>, <code>JSON</code>, <code>Promise</code>, <code>globalThis</code></td></tr>
+  </table></div>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Your React code runs in the <b>browser</b> and your API runs in <b>Node</b>. Code that touches <code>document</code> can't run on the server, and code that reads files with <code>fs</code> can't run in the browser.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>Relative paths are resolved from the <b>current terminal folder</b>, not from the file's folder.</li>
+    <li>In <b>Git Bash</b>, <code>\</code> is an escape character. Always use <code>/</code> in paths.</li>
+    <li><code>node file.js</code> runs once and exits. Use <code>node --watch file.js</code> to rerun on save.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p><code>node playground\js\hello.js</code> became <code>playgroundjshello.js</code>, because Bash swallowed the backslashes.</p></div>
+</article>
+
+<!-- P0-03 -->
+<article class="concept" id="P0-03">
+  <header><span class="id">P0-03</span><h3>VS Code setup: ESLint, Prettier, Error Lens, shortcuts</h3></header>
+  <div class="table-wrap"><table>
+    <tr><th>Extension</th><th>Job</th><th>Catches</th></tr>
+    <tr><td>ESLint</td><td>Static analysis (a <i>linter</i>)</td><td>Unused variables, <code>==</code>, wrong hook usage, likely bugs</td></tr>
+    <tr><td>Prettier</td><td>Formatter</td><td>Nothing! It only makes the style consistent</td></tr>
+    <tr><td>Error Lens</td><td>Shows errors inline at the end of the line</td><td>Makes errors impossible to miss</td></tr>
+  </table></div>
+  <pre><code><span class="c">// settings.json  (Ctrl+Shift+P → "Open User Settings (JSON)")</span>
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
+}</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>Shortcut</th><th>Does</th><th>Shortcut</th><th>Does</th></tr>
+    <tr><td><code>Ctrl+P</code></td><td>Open file by name</td><td><code>F12</code></td><td>Go to definition</td></tr>
+    <tr><td><code>Ctrl+Shift+P</code></td><td>Command palette</td><td><code>Shift+F12</code></td><td>Find all references</td></tr>
+    <tr><td><code>F2</code></td><td>Rename symbol everywhere</td><td><code>Ctrl+`</code></td><td>Toggle terminal</td></tr>
+    <tr><td><code>Alt+↑/↓</code></td><td>Move line</td><td><code>Ctrl+D</code></td><td>Select the next match (multi-cursor)</td></tr>
+  </table></div>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Tools that catch mistakes <b>while you type</b> are far cheaper than finding bugs at runtime. Formatting on save ends style arguments in code reviews.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>ESLint only works when the project has a config (<code>eslint.config.js</code>). Vite's React template includes one; your <code>learning/</code> folder doesn't.</li>
+    <li>ESLint style rules and Prettier can conflict. Use <code>eslint-config-prettier</code> to switch off ESLint's style rules.</li>
+    <li><code>F2</code> renames safely across files. Find-and-replace doesn't understand code and also renames matches inside strings and comments.</li>
+  </ul></div>
+</article>
+
+<!-- P0-04 -->
+<article class="concept" id="P0-04">
+  <header><span class="id">P0-04</span><h3>Git essentials and the staging area</h3></header>
+  <div class="flow">
+    <div class="stage"><b>Working folder</b>your edits</div><span class="arrow">— git add →</span>
+    <div class="stage"><b>Staging area</b>next commit</div><span class="arrow">— git commit →</span>
+    <div class="stage"><b>Local repo</b>history</div><span class="arrow">— git push →</span>
+    <div class="stage"><b>Remote</b>GitHub</div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Command</th><th>Use</th></tr>
+    <tr><td><code>git status</code></td><td>What changed? What's staged? <b>Run it constantly.</b></td></tr>
+    <tr><td><code>git diff</code> / <code>git diff --staged</code></td><td>Line-by-line changes, before and after staging</td></tr>
+    <tr><td><code>git add &lt;file&gt;</code> · <code>git add -A</code></td><td>Stage a file / stage everything (including deletions and renames)</td></tr>
+    <tr><td><code>git commit -m "msg"</code></td><td>Save a snapshot</td></tr>
+    <tr><td><code>git log --oneline --graph</code></td><td>History</td></tr>
+    <tr><td><code>git mv old new</code></td><td>Rename while keeping history clear</td></tr>
+    <tr><td><code>git restore &lt;file&gt;</code></td><td>⚠️ Throw away unstaged changes (this can't be undone)</td></tr>
+  </table></div>
+  <div class="box why"><strong>💡 Why the staging area</strong>
+    <p>It lets one commit hold <b>one logical change</b>, even when you edited 5 things. Small, focused commits are easy to review and to revert.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>git add .</code> stages <i>everything</i>. Check <code>git status</code> first, so no <code>.env</code> or big files slip in.</li>
+    <li>A secret that is ever committed is leaked, even if you delete it later. History keeps it.</li>
+    <li><b>Windows line endings:</b> the "LF will be replaced by CRLF" warning. Fix it once with <code>.gitattributes</code> → <code>* text=auto eol=lf</code>.</li>
+    <li>Renaming files in Explorer shows up as <i>delete + new file</i>. <code>git add -A</code> lets Git detect the rename.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p><code>git add remote …</code> → "pathspec 'remote' did not match". <code>git add</code> stages <i>files</i>. The command you wanted is <code>git remote add origin &lt;url&gt;</code>.</p></div>
+  <div class="box tip"><strong>✅ Senior tip: commit messages</strong>
+    <p>Say <i>what</i> and <i>why</i>: <code>Fix reduce average: divide once after summing</code>. Messages like <code>changes</code> or <code>wip</code> tell a reader nothing six months later.</p></div>
+</article>
+
+<!-- P0-05 -->
+<article class="concept" id="P0-05">
+  <header><span class="id">P0-05</span><h3>First commit, remote and push</h3></header>
+  <pre><code>git checkout -b sandeep_v1                       <span class="c"># new branch</span>
+git add -A
+git commit -m "Initial project scaffold"
+git remote add origin https://github.com/&lt;user&gt;/&lt;repo&gt;.git
+git push -u origin sandeep_v1                    <span class="c"># -u remembers the upstream</span></code></pre>
+  <div class="box why"><strong>💡 Why branches</strong>
+    <p><code>main</code> should always work. You build on a branch, open a pull request, review it, then merge. That's how every professional team works.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><b>Identity ≠ authentication.</b> <code>git config user.name/email</code> only labels commits. Login comes from the credential manager (or SSH keys).</li>
+    <li>If the remote already has its own first commit (a README), your branch has <b>unrelated history</b>. Merge it with <code>git pull origin main --allow-unrelated-histories</code>.</li>
+    <li>Only <code>--amend</code> or rewrite commits that <b>nobody else has pulled</b>. If you must force-push, use <code>--force-with-lease</code>, never plain <code>--force</code>.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong><ul>
+    <li><code>src refspec sandeep_v1 does not match any</code>: you pushed before the first commit. A branch only really exists once it has a commit.</li>
+    <li><code>403 Permission denied to kirankk99</code>: the cached GitHub login was a different account. Changing <code>user.name</code> didn't help, because that isn't authentication.</li>
+  </ul></div>
+</article>
+
+<!-- =========================================================
+     PHASE 1
+     ========================================================= -->
+<h2 class="phase-title"><span class="pid">P1</span> Modern JavaScript Essentials</h2>
+<p class="phase-sub">The JavaScript that TypeScript and React are built on. ⭐ = React depends on it directly.</p>
+
+<!-- P1-01 -->
+<article class="concept" id="P1-01">
+  <header><span class="id">P1-01</span><h3>let, const (and why not var)</h3></header>
+  <pre><code>const title = "Fix login";
+<span class="c">// title = "x";              TypeError: Assignment to constant variable</span>
+const item = { state: "New" };
+item.state = "Active";       <span class="ok">// ✅ allowed: const locks the NAME, not the object's contents</span>
+
+let count = 0;
+count++;                     <span class="c">// let: use only when you really reassign</span>
+
+if (true) { let inside = 1; var leaks = 2; }
+<span class="c">// inside → ReferenceError (block scoped)   leaks → 2 (var ignores blocks)</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p><code>const</code> by default tells the reader "this name never points to anything else", so there's one less thing to track. <code>var</code> has <i>function</i> scope and <i>hoisting</i>, which cause surprising bugs.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>console.log(a);  var a = 1;   <span class="c">// undefined   (var is hoisted)</span>
+console.log(b);  let b = 1;   <span class="bad">// ReferenceError (temporal dead zone)</span>
+
+for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i));  <span class="bad">// 3 3 3</span>
+for (let j = 0; j &lt; 3; j++) setTimeout(() =&gt; console.log(j));  <span class="ok">// 0 1 2</span></code></pre>
+    <ul>
+      <li><code>const</code> is <b>not</b> immutable. <code>const arr = []; arr.push(1)</code> works.</li>
+      <li><code>typeof null === "object"</code> (a historic bug), and <code>typeof [] === "object"</code>. Use <code>Array.isArray(x)</code> to check for arrays.</li>
+      <li><code>typeof</code> is an operator: <code>typeof a</code>, no parentheses needed.</li>
+    </ul></div>
+</article>
+
+<!-- P1-02 -->
+<article class="concept" id="P1-02">
+  <header><span class="id">P1-02</span><h3>Primitive vs reference types</h3><span class="star">⭐ critical for React</span></header>
+  <p class="lead">Primitives (<code>string number boolean null undefined bigint symbol</code>) are copied <b>by value</b>. Objects, arrays and functions are copied <b>by reference</b>.</p>
+  <pre><code>let a = 5;
+let b = a;          <span class="c">// copies the VALUE 5</span>
+b = 10;             <span class="ok">// a is still 5</span>
+
+const x = { state: "New" };
+const y = x;        <span class="c">// copies the REFERENCE: both names point to ONE object</span>
+y.state = "Active";
+console.log(x.state);                 <span class="bad">// "Active" 😱</span>
+
+console.log({ id: 1 } === { id: 1 }); <span class="c">// false: two different objects</span>
+console.log(x === y);                 <span class="c">// true: same object</span></code></pre>
+  <div class="box why"><strong>💡 Why React cares</strong>
+    <p>To decide whether to re-render, React compares state with <code>Object.is(old, new)</code>, which for objects means "same reference?". If you <b>mutate</b> an object, the reference stays the same, so React thinks nothing changed and your UI doesn't update.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>function mutate(o)   { o.state = "X"; }     <span class="bad">// caller's object CHANGES</span>
+function reassign(o) { o = { state: "X" }; } <span class="ok">// caller's object does NOT change</span>
+<span class="c">// The function gets a COPY of the reference: it can change the object,
+// but pointing its own variable elsewhere doesn't affect the caller.</span></code></pre>
+    <ul>
+      <li>Strings are primitives and immutable: <code>str.toUpperCase()</code> returns a <i>new</i> string.</li>
+      <li>JavaScript has no built-in "deep equals". Comparing with <code>JSON.stringify(a) === JSON.stringify(b)</code> breaks when key order differs.</li>
+      <li>For a true deep copy, use <code>structuredClone(obj)</code>.</li>
+    </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p><code>let ab = a;</code> instead of <code>let ab = aa;</code>. The output looked right only because <code>ab</code> was overwritten right after. Always check that the demo proves what the comment claims.</p></div>
+</article>
+
+<!-- P1-03 -->
+<article class="concept" id="P1-03">
+  <header><span class="id">P1-03</span><h3>Functions &amp; arrow functions</h3></header>
+  <pre><code>function add(a, b) { return a + b; }          <span class="c">// declaration (hoisted)</span>
+const sub = function (a, b) { return a - b; }; <span class="c">// expression</span>
+const mul = (a, b) =&gt; a * b;                   <span class="c">// arrow: implicit return</span>
+const toItem = (title) =&gt; ({ title });         <span class="c">// returning an object → wrap it in ( )</span>
+const greet = (name = "Guest") =&gt; `Hi ${name}`; <span class="c">// default parameter</span>
+
+<span class="c">// Functions are VALUES: you can pass them around (callbacks)</span>
+[1, 2, 3].map(mul.bind(null, 10));             <span class="c">// [10, 20, 30]</span>
+setTimeout(() =&gt; console.log("later"), 1000);</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>React components <i>are</i> functions, event handlers are callbacks, and every array method takes a function. Arrow functions are the default style in modern code.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>[1, 2].map(n =&gt; { n * 2 });        <span class="bad">// [undefined, undefined]: { } body needs "return"</span>
+[1, 2].map(n =&gt; n * 2);            <span class="ok">// [2, 4]</span>
+const f = () =&gt; { title: "x" };     <span class="bad">// undefined: { } is read as a block, not an object</span>
+
+button.onclick = handleClick();    <span class="bad">// CALLS it now, assigns the result</span>
+button.onclick = handleClick;      <span class="ok">// passes the function itself</span>
+
+greet(null);                       <span class="bad">// "Hi null": defaults apply only for undefined</span></code></pre>
+    <ul><li>Arrow functions have no own <code>this</code> and no <code>arguments</code>, and can't be used with <code>new</code>. See P1-13.</li></ul></div>
+</article>
+
+<!-- P1-04 -->
+<article class="concept" id="P1-04">
+  <header><span class="id">P1-04</span><h3>Template literals &amp; string methods</h3></header>
+  <pre><code>const item = { id: 7, type: "Bug", title: "Login fails", state: "Active" };
+const label = `${item.type.toUpperCase()}-${String(item.id).padStart(3, "0")}: ${item.title} [${item.state}]`;
+<span class="ok">// "BUG-007: Login fails [Active]"</span>
+
+"  fix bug ".trim();             <span class="c">// "fix bug"</span>
+"ui,auth".split(",");            <span class="c">// ["ui", "auth"]</span>
+"Login".toLowerCase().includes("log");   <span class="c">// true (case-insensitive search)</span>
+"Login fails".slice(0, 5);       <span class="c">// "Login"</span>
+"a-b-a".replaceAll("a", "x");    <span class="c">// "x-b-x"</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Formatting labels, building URLs (<code>`/api/items/${id}`</code>) and searching titles all happen constantly in UI code.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>"5" + 1   <span class="bad">// "51"</span>   (+ joins strings when either side is a string)
+"5" - 1   <span class="bad">// 4</span>      (- converts to number)
+"a-a".replace("a", "x")      <span class="bad">// "x-a": only the FIRST match</span>
+`Line 1
+         Line 2`                 <span class="bad">// the indentation is part of the string!</span></code></pre>
+    <ul>
+      <li><code>includes</code> is case-sensitive. Lowercase both sides when searching.</li>
+      <li><code>slice(-3)</code> counts from the end, while <code>substring</code> treats negative numbers as 0.</li>
+      <li>Never build HTML or SQL by gluing user input into a template string. That's how XSS and SQL injection happen (P6, P7).</li>
+    </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p>Your <code>04-Template_String.js</code> multiline template printed the extra indentation spaces. That's expected behavior, and now you know why.</p></div>
+</article>
+
+<!-- P1-05 -->
+<article class="concept" id="P1-05">
+  <header><span class="id">P1-05</span><h3>Objects &amp; arrays basics</h3></header>
+  <pre><code>const item = { id: 1, title: "Setup CI", assignee: { name: "Sandeep" } };
+item.title;                <span class="c">// dot notation</span>
+const key = "title";
+item[key];                 <span class="c">// bracket notation for DYNAMIC keys</span>
+Object.keys(item);         <span class="c">// ["id", "title", "assignee"]</span>
+Object.entries(item);      <span class="c">// [["id", 1], ["title", "Setup CI"], ...]</span>
+"title" in item;           <span class="c">// true</span>
+Object.hasOwn(item, "x");  <span class="c">// false</span>
+
+const items = [item];
+items.length; items[0]; items.at(-1);   <span class="c">// last element</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Every work item, API response and React prop is an object or an array. Bracket notation lets you write generic code like <code>item[field]</code> for sorting or filtering by any column.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>item.missing;              <span class="c">// undefined (no error)</span>
+item.missing.name;         <span class="bad">// TypeError: Cannot read properties of undefined</span>
+for (const v of item) {}   <span class="bad">// TypeError: item is not iterable</span>
+Object.values(item).forEach(v =&gt; console.log(v));   <span class="ok">// ✅</span>
+const counts = {}; counts[true] = 1; Object.keys(counts); <span class="c">// ["true"]: keys are always strings</span></code></pre>
+    <ul>
+      <li>Don't use <code>for…in</code> on arrays. Use <code>for…of</code> or array methods.</li>
+      <li><code>delete obj.key</code> mutates the object. In React state, create a new object without the key instead.</li>
+    </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong><ul>
+    <li><code>admin.forEach(...)</code>: you discovered on your own that objects aren't iterable, and fixed it with <code>Object.values</code>. 👍</li>
+    <li><code>objs.intoduction : intro</code>: a SyntaxError. <code>key: value</code> is only valid <i>inside</i> <code>{ }</code>. Outside, use <code>obj.key = value</code>. A SyntaxError stops the <i>whole file</i>, so nothing printed at all.</li>
+  </ul></div>
+</article>
+
+<!-- P1-06 -->
+<article class="concept" id="P1-06">
+  <header><span class="id">P1-06</span><h3>Destructuring</h3><span class="star">⭐ used in every React component</span></header>
+  <pre><code>const item = { id: 1, title: "A", state: "New", assignee: { name: "Sandeep" } };
+
+const { title, state } = item;                  <span class="c">// pick properties</span>
+const { title: heading } = item;                <span class="c">// rename: heading = "A"</span>
+const { priority = 3 } = item;                  <span class="c">// default when missing</span>
+const { assignee: { name } } = item;            <span class="c">// nested</span>
+const [first, , third] = ["New", "Active", "Closed"];  <span class="c">// array: by position</span>
+let p = 1, q = 2; [p, q] = [q, p];              <span class="c">// swap</span>
+
+function Card({ title, state = "New" }) { }     <span class="c">// in parameters (React props!)</span>
+const [count, setCount] = useState(0);          <span class="c">// React hooks return arrays</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Props arrive as one object, so <code>function Card({ title })</code> is destructuring. Hooks return arrays, so <code>const [x, setX] = useState()</code> is destructuring too.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>const { a } = undefined;                 <span class="bad">// TypeError</span>
+function f({ a } = {}) {}                <span class="ok">// default the whole parameter to {}</span>
+const { assignee: { name } } = { };     <span class="bad">// TypeError: nested parent is missing</span>
+const { x = 5 } = { x: null };           <span class="bad">// x = null: defaults only replace undefined</span></code></pre>
+    <ul><li><code>{ role: r }</code> means <i>rename</i> when destructuring, but <i>a property with value r</i> in an object literal. Same syntax, opposite direction.</li></ul></div>
+</article>
+
+<!-- P1-07 -->
+<article class="concept" id="P1-07">
+  <header><span class="id">P1-07</span><h3>Spread &amp; rest</h3><span class="star">⭐ shallow copies</span></header>
+  <p class="lead">Same <code>...</code> syntax. <b>Spread</b> unpacks, <b>rest</b> collects.</p>
+  <pre><code><span class="c">// SPREAD: unpack</span>
+const more   = [...items, newItem];            <span class="c">// array → new array</span>
+const edited = { ...item, title: "New" };      <span class="c">// object → new object, override title</span>
+const config = { ...defaults, ...overrides };  <span class="c">// later keys WIN</span>
+Math.max(...[3, 9, 2]);                        <span class="c">// 9: array → arguments</span>
+
+<span class="c">// REST: collect</span>
+function sum(...nums) { return nums.reduce((t, n) =&gt; t + n, 0); }
+const { id, ...withoutId } = item;             <span class="c">// everything except id</span>
+const [head, ...tail] = [1, 2, 3];             <span class="c">// head = 1, tail = [2, 3]</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Spread is <i>the</i> tool for immutable updates in React: <code>setItem({ ...item, state: "Active" })</code>.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>const copy = { ...item };
+copy.tags.push("x");                 <span class="bad">// ALSO changes item.tags: the copy is SHALLOW</span>
+const safe = { ...item, tags: [...item.tags, "x"] };   <span class="ok">// copy each level you change</span>
+
+{ ...item, id: 5 }   <span class="c">// id = 5  (override wins)</span>
+{ id: 5, ...item }   <span class="c">// id = item.id (spread wins): ORDER MATTERS</span>
+
+[...null]            <span class="bad">// TypeError</span>     { ...null }  <span class="ok">// {} (allowed)</span>
+{ ...["a", "b"] }    <span class="c">// { 0: "a", 1: "b" }</span></code></pre>
+    <ul>
+      <li>Rest must be <b>last</b>: <code>(...a, b)</code> is a SyntaxError.</li>
+      <li>Spreading inside a loop or a <code>reduce</code> copies the whole object every time, which gets slow for big arrays. It's fine at UI scale.</li>
+    </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p><code>[...admin2, {...}]</code> threw <code>TypeError: admin2 is not iterable</code>. <code>[...x]</code> needs an <i>iterable</i> (array, string, Set). To put an object into an array as one item, write <code>[admin2, …]</code> with no dots.</p></div>
+</article>
+
+<!-- P1-08 -->
+<article class="concept" id="P1-08">
+  <header><span class="id">P1-08</span><h3>Array methods: map, filter, find, some, every</h3><span class="star">⭐ how React renders lists</span></header>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Returns</th><th>Use it to…</th></tr>
+    <tr><td><code>map(fn)</code></td><td>new array, <b>same length</b></td><td>transform each item (render a list)</td></tr>
+    <tr><td><code>filter(fn)</code></td><td>new array, ≤ length</td><td>keep the items that match</td></tr>
+    <tr><td><code>find(fn)</code></td><td>first match or <code>undefined</code></td><td>get one item by id</td></tr>
+    <tr><td><code>findIndex(fn)</code></td><td>index or <code>-1</code></td><td>position of an item</td></tr>
+    <tr><td><code>some(fn)</code> / <code>every(fn)</code></td><td><code>true</code>/<code>false</code></td><td>"any bug?" / "all closed?"</td></tr>
+    <tr><td><code>includes(v)</code></td><td><code>true</code>/<code>false</code></td><td>does the array contain this primitive?</td></tr>
+    <tr><td><code>forEach(fn)</code></td><td><code>undefined</code></td><td>side effects only (logging)</td></tr>
+  </table></div>
+  <pre><code>const open   = items.filter(i =&gt; i.state !== "Closed");
+const titles = open.map(i =&gt; i.title);
+const bug    = items.find(i =&gt; i.id === 7);
+const hasBug = items.some(i =&gt; i.type === "Bug");
+<span class="c">// React: {items.map(i =&gt; &lt;Card key={i.id} item={i} /&gt;)}</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>JSX has no <code>for</code> loops. Lists are rendered with <code>map</code> and filtered with <code>filter</code>. These methods also never mutate the original array, which suits React well.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>[].some(x =&gt; x)    <span class="c">// false</span>
+[].every(x =&gt; x)   <span class="bad">// true!  ("all zero items pass": vacuous truth)</span>
+["1", "2", "3"].map(parseInt)   <span class="bad">// [1, NaN, NaN]: map passes (item, INDEX, array)</span>
+["1", "2", "3"].map(Number)     <span class="ok">// [1, 2, 3]</span>
+items.find(...) === -1          <span class="bad">// never true: find returns undefined, not -1</span>
+[{id:1}].includes({id:1})       <span class="bad">// false: compares references</span></code></pre>
+    <ul><li><code>forEach</code> can't <code>break</code>, and it ignores <code>await</code>. Use <code>for…of</code> when you need either.</li></ul></div>
+</article>
+
+<!-- P1-09 -->
+<article class="concept" id="P1-09">
+  <header><span class="id">P1-09</span><h3>reduce &amp; sort</h3><span class="star">sort mutates!</span></header>
+  <pre><code><span class="c">// reduce: turn many values into ONE (number, object, anything)</span>
+const total   = items.reduce((sum, i) =&gt; sum + i.points, 0);
+const average = items.length ? total / items.length : 0;   <span class="c">// divide ONCE, after</span>
+const byState = items.reduce((acc, i) =&gt; {
+  acc[i.state] = (acc[i.state] ?? 0) + 1;
+  return acc;                                <span class="c">// ← never forget</span>
+}, {});                                      <span class="c">// { New: 2, Active: 3 }</span>
+
+<span class="c">// sort: compare function returns a NUMBER  (&lt;0 a first · 0 keep · &gt;0 b first)</span>
+const byPriority = items.toSorted((a, b) =&gt; a.priority - b.priority || a.id - b.id);
+const byTitle    = items.toSorted((a, b) =&gt; a.title.localeCompare(b.title));</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Dashboards are reductions: total points, counts per state, items grouped by person. Sorting is on every board and list.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>[10, 1, 5].sort()                  <span class="bad">// [1, 10, 5]: default sort compares STRINGS</span>
+["b", "B", "a"].sort()             <span class="bad">// ["B", "a", "b"]: uppercase first (char codes)</span>
+["b", "B", "a"].sort((x, y) =&gt; x.localeCompare(y))  <span class="ok">// ["a", "b", "B"]</span>
+arr.sort(...)                      <span class="bad">// MUTATES arr: use toSorted() or [...arr].sort()</span>
+(a, b) =&gt; a &gt; b                    <span class="bad">// returns a boolean, not a number: unreliable</span>
+[].reduce((s, n) =&gt; s + n)         <span class="bad">// TypeError: empty array with no initial value</span></code></pre>
+    <ul><li>Always pass the <b>initial value</b> (<code>0</code>, <code>{}</code>, <code>[]</code>). It also makes the result type obvious to the reader.</li></ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong><ul>
+    <li><code>reduce((acc, num) =&gt; (acc + num) / 2, 0)</code> printed 59.31. That's neither the total (273) nor the average (54.6), because it halves at every step. Sum in <code>reduce</code>, then divide once.</li>
+    <li><code>reduce((sums, num) =&gt; sums - num, 0)</code> gave <code>-210</code>: subtraction instead of addition.</li>
+  </ul></div>
+</article>
+
+<!-- P1-10 -->
+<article class="concept" id="P1-10">
+  <header><span class="id">P1-10</span><h3>Immutability: add / update / delete without mutating</h3><span class="star">⭐⭐ the #1 React state rule</span></header>
+  <div class="table-wrap"><table>
+    <tr><th>Operation</th><th>❌ Mutating</th><th>✅ Immutable</th></tr>
+    <tr><td>Add</td><td><code>items.push(x)</code></td><td><code>[...items, x]</code></td></tr>
+    <tr><td>Remove</td><td><code>items.splice(i, 1)</code></td><td><code>items.filter(i =&gt; i.id !== id)</code></td></tr>
+    <tr><td>Update one</td><td><code>items[0].state = "Active"</code></td><td><code>items.map(i =&gt; i.id === id ? { ...i, state: "Active" } : i)</code></td></tr>
+    <tr><td>Insert at</td><td><code>items.splice(2, 0, x)</code></td><td><code>items.toSpliced(2, 0, x)</code></td></tr>
+    <tr><td>Sort / reverse</td><td><code>sort()</code> / <code>reverse()</code></td><td><code>toSorted()</code> / <code>toReversed()</code></td></tr>
+    <tr><td>Remove a key</td><td><code>delete obj.key</code></td><td><code>const { key, ...rest } = obj</code></td></tr>
+  </table></div>
+  <pre><code><span class="c">// Nested update: copy EVERY level on the path to the change</span>
+const next = {
+  ...project,
+  items: project.items.map(i =&gt;
+    i.id === 3 ? { ...i, tags: [...i.tags, "urgent"] } : i
+  ),
+};</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>React re-renders when the state <b>reference</b> changes (P1-02). New objects mean new references, so React notices. You also get undo/redo, change detection (<code>prev !== next</code>) and bug-free sharing of data for free.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>Object.freeze</code> is <b>shallow</b>: nested arrays and objects can still be mutated.</li>
+    <li>Writing to a frozen object <b>fails silently</b> in sloppy mode (CommonJS files) and throws a <code>TypeError</code> only in <b>strict mode</b> (ES modules and classes are always strict).</li>
+    <li><code>const</code> ≠ immutable (P1-01).</li>
+    <li>Mutating a <i>local copy you just created</i> is fine: <code>const copy = [...a]; copy.push(x)</code>. The rule is "never mutate data you don't own".</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p>In <code>10-Immutability.js</code>, <code>frozenUser.active = false</code> never threw, so "Blocked mutation…" never printed. The file ran as CommonJS in sloppy mode, because the folder has no <code>package.json</code> with <code>"type": "module"</code>.</p></div>
+</article>
+
+<!-- P1-11 -->
+<article class="concept" id="P1-11">
+  <header><span class="id">P1-11</span><h3>Truthy / falsy, optional chaining <code>?.</code> and <code>??</code></h3></header>
+  <p class="lead">The only <b>falsy</b> values: <code>false 0 -0 0n "" null undefined NaN</code>. <b>Everything else is truthy</b>, including <code>[]</code>, <code>{}</code>, <code>"0"</code> and <code>"false"</code>.</p>
+  <pre><code>const city = user.address?.city;                 <span class="c">// undefined instead of a crash</span>
+const name = item.assignee?.name ?? "Unassigned"; <span class="c">// fallback only on null/undefined</span>
+obj.onSave?.();                                   <span class="c">// call only if the function exists</span>
+list?.[0];                                        <span class="c">// optional index access</span>
+
+0 || 5    <span class="bad">// 5: || treats 0 as "missing"</span>
+0 ?? 5    <span class="ok">// 0: ?? only replaces null/undefined</span>
+isAdmin &amp;&amp; showPanel();                           <span class="c">// run only if truthy</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>API data often has missing fields, and <code>?.</code> prevents "Cannot read properties of undefined" crashes. <code>??</code> keeps valid values like <code>0</code> story points or an empty title. React uses <code>&amp;&amp;</code> for conditional rendering.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>if (items) {}                 <span class="bad">// always true for an array, even an empty one</span>
+if (items.length &gt; 0) {}      <span class="ok">// ✅</span>
+
+{items.length &amp;&amp; &lt;List /&gt;}    <span class="bad">// React renders "0" on screen when empty!</span>
+{items.length &gt; 0 &amp;&amp; &lt;List /&gt;}  <span class="ok">// ✅</span>
+
+a || b ?? c                   <span class="bad">// SyntaxError: mixing needs parentheses</span>
+user?.name = "x"              <span class="bad">// SyntaxError: ?. can't be assigned to</span>
+x == null                     <span class="c">// true for null AND undefined: the one accepted use of ==</span></code></pre></div>
+  <div class="box hit"><strong>🐞 You hit this</strong>
+    <p>Your first <code>Truthy_Falsely.js</code> printed "Has items" for <code>[]</code>. You fixed it with <code>items.length &gt; 0</code>. 👍</p></div>
+</article>
+
+<!-- P1-12 -->
+<article class="concept" id="P1-12">
+  <header><span class="id">P1-12</span><h3>ES modules: import / export</h3></header>
+  <pre><code><span class="c">// workItems.js</span>
+export const STATES = ["New", "Active", "Resolved", "Closed"];   <span class="c">// named</span>
+export function isOpen(item) { return item.state !== "Closed"; } <span class="c">// named</span>
+export default function createItem(title) { /* ... */ }        <span class="c">// default (one per file)</span>
+function helper() {}                                             <span class="c">// private: not exported</span>
+
+<span class="c">// main.js</span>
+import createItem, { STATES, isOpen as isItemOpen } from "./workItems.js";
+import * as WI from "./workItems.js";      <span class="c">// WI.isOpen, WI.STATES</span></code></pre>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>ES Modules (use this)</th><th>CommonJS (older Node)</th></tr>
+    <tr><td>Export / import</td><td><code>export</code> / <code>import</code></td><td><code>module.exports</code> / <code>require()</code></td></tr>
+    <tr><td>Enabled by</td><td><code>"type": "module"</code> or <code>.mjs</code></td><td>default, or <code>.cjs</code></td></tr>
+    <tr><td>Strict mode</td><td>always</td><td>only with <code>"use strict"</code></td></tr>
+    <tr><td>File extension in path</td><td><b>required</b></td><td>optional</td></tr>
+    <tr><td><code>__dirname</code></td><td>❌ use <code>import.meta.dirname</code></td><td>✅</td></tr>
+  </table></div>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Each module has its own private scope, so there are no global name collisions. Every React component, hook and API route is its own module. Explicit imports also let bundlers drop unused code ("tree shaking").</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>Import names are <b>case-sensitive</b> and must match the export exactly.</li>
+    <li><code>"type": "module"</code> in <code>package.json</code> applies to that folder <b>and the folders below it</b> only.</li>
+    <li>Without it, recent Node <i>guesses</i> from the syntax. Don't rely on the guess.</li>
+    <li>Imports are <b>read-only</b>: <code>STATES = []</code> in the importing file throws.</li>
+    <li><b>Circular imports</b> (a ↔ b) give <code>undefined</code> at startup. Restructure the code to remove the cycle.</li>
+    <li>Prefer <b>named</b> exports: renames stay safe and auto-import works. A default export can be imported under any name, so names drift between files.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 You hit this</strong><ul>
+    <li>Exported <code>getProductByID</code>, called <code>getProductById</code>: <code>ReferenceError</code>.</li>
+    <li><code>products.find(p =&gt; p == id)</code> compared a whole object with a number, so it never matched. The fix is <code>p.id === id</code>.</li>
+    <li>The typo <code>insStock</code> gave the correct output <i>by accident</i>, because <code>undefined</code> is falsy. TypeScript (P2) catches this instantly.</li>
+  </ul></div>
+</article>
+
+<!-- P1-13 -->
+<article class="concept" id="P1-13">
+  <header><span class="id">P1-13</span><h3>Classes &amp; <code>this</code> (reading level)</h3></header>
+  <pre><code>class WorkItem {
+  #history = [];                                 <span class="c">// truly private field</span>
+  constructor(title, type = "Task") {
+    this.title = title;
+    this.type = type;
+  }
+  describe() { return `${this.type}: ${this.title}`; }
+  get label() { return this.title.toUpperCase(); }   <span class="c">// getter: item.label</span>
+  static create(title) { return new WorkItem(title); } <span class="c">// WorkItem.create(...)</span>
+}
+
+class Bug extends WorkItem {
+  constructor(title, severity) {
+    super(title, "Bug");                         <span class="c">// must call super() BEFORE using this</span>
+    this.severity = severity;
+  }
+  describe() { return `${super.describe()} (sev ${this.severity})`; }
+}
+
+class InvalidTransitionError extends Error {      <span class="c">// custom error (used in P1-16 and the API)</span>
+  constructor(from, to) {
+    super(`Cannot move from ${from} to ${to}`);
+    this.name = "InvalidTransitionError";
+  }
+}
+try { throw new InvalidTransitionError("New", "Closed"); }
+catch (e) { if (e instanceof InvalidTransitionError) console.log(e.message); }</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>How the function is called</th><th><code>this</code> is…</th></tr>
+    <tr><td><code>obj.method()</code></td><td><code>obj</code> (whatever is left of the dot)</td></tr>
+    <tr><td><code>const f = obj.method; f()</code></td><td><code>undefined</code> (strict) / global object (sloppy). <b>The connection to obj is lost</b></td></tr>
+    <tr><td>arrow function</td><td><code>this</code> of the surrounding code: arrows have no own <code>this</code></td></tr>
+    <tr><td><code>new Fn()</code></td><td>the new object</td></tr>
+    <tr><td><code>fn.bind(obj)</code></td><td>always <code>obj</code></td></tr>
+  </table></div>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Modern React uses functions, not classes, but you'll still <i>read</i> classes in Node libraries, and you'll write <b>custom error classes</b> in your API (P5): <code>NotFoundError</code> → 404, <code>ValidationError</code> → 400.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>this</code> depends on <b>how</b> a function is called, not where it's written.</li>
+    <li>Passing a method as a callback loses <code>this</code>: <code>setTimeout(obj.method)</code> breaks. Use <code>setTimeout(() =&gt; obj.method())</code> instead.</li>
+    <li>Don't use arrow functions as object methods that need <code>this</code>.</li>
+    <li>Classes are <b>not hoisted</b> (temporal dead zone), and class bodies are always strict mode.</li>
+    <li>Set <code>this.name</code> in custom errors, or stack traces just say "Error".</li>
+  </ul></div>
+</article>
+
+<!-- P1-14 -->
+<article class="concept" id="P1-14">
+  <header><span class="id">P1-14</span><h3>Promises, async/await, try/catch</h3><span class="star">⭐ every API call</span></header>
+  <p class="lead">A <b>Promise</b> is a placeholder for a value that arrives later. It is <i>pending</i>, then either <i>fulfilled</i> or <i>rejected</i>.</p>
+  <pre><code>const wait = (ms) =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms));
+
+async function load() {
+  try {
+    await wait(500);                <span class="c">// pauses THIS function only, not the program</span>
+    return ["item"];                <span class="c">// async functions ALWAYS return a Promise</span>
+  } catch (err) {
+    console.error(err.message);
+    throw err;                      <span class="c">// re-throw if the caller must know</span>
+  } finally {
+    console.log("hide spinner");    <span class="c">// runs on success AND failure</span>
+  }
+}
+load();
+console.log("I run first!");        <span class="c">// sync code finishes before any awaited result</span>
+
+<span class="c">// Sequential (~1500 ms) vs parallel (~500 ms)</span>
+const a = await wait(500); const b = await wait(500); const c = await wait(500);
+const [x, y, z] = await Promise.all([wait(500), wait(500), wait(500)]);</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Every network request, database query and file read is asynchronous. The <b>event loop</b> lets one thread handle thousands of requests: while one waits, others run. This is Node's superpower.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <pre><code>const data = getItems();          <span class="bad">// Promise {&lt;pending&gt;}: forgot await</span>
+ids.forEach(async id =&gt; await save(id));   <span class="bad">// forEach does NOT wait</span>
+for (const id of ids) await save(id);       <span class="ok">// sequential ✅</span>
+await Promise.all(ids.map(save));           <span class="ok">// parallel ✅</span>
+
+setTimeout(() =&gt; console.log("timeout"), 0);
+Promise.resolve().then(() =&gt; console.log("promise"));
+<span class="c">// prints "promise" first: promise callbacks (microtasks) run before timers</span></code></pre>
+    <ul>
+      <li><code>Promise.all</code> fails as soon as <b>one</b> promise fails. Use <code>Promise.allSettled</code> when you want every result.</li>
+      <li>An <b>unhandled rejection</b> crashes a Node process. Always <code>catch</code> somewhere.</li>
+      <li><code>try/catch</code> only catches promises you <code>await</code> inside it.</li>
+      <li>Independent requests should run in parallel. Awaiting them one by one is a common performance bug.</li>
+    </ul></div>
+</article>
+
+<!-- P1-15 -->
+<article class="concept" id="P1-15">
+  <header><span class="id">P1-15</span><h3>fetch &amp; JSON</h3><span class="star">fetch doesn't throw on 404/500</span></header>
+  <pre><code>async function getUser(id) {
+  const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);  <span class="c">// ← YOU must check</span>
+  return res.json();                                   <span class="c">// return data, don't just print it</span>
+}
+
+<span class="c">// POST: send JSON</span>
+const res = await fetch("https://jsonplaceholder.typicode.com/todos", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "Write tests", completed: false }),
+});
+const created = await res.json();   <span class="c">// { id: 201, ... }</span>
+
+JSON.stringify(obj, null, 2);  <span class="c">// pretty-printed text</span>
+JSON.parse(text);              <span class="c">// text → object</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>This is exactly how your React app will talk to your API (P5-12). JSON is the language between client and server.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong>
+    <div class="table-wrap"><table>
+      <tr><th>Situation</th><th>What happens</th></tr>
+      <tr><td>404 / 500 response</td><td>fetch <b>resolves</b> with <code>ok: false</code>. Only network failures reject</td></tr>
+      <tr><td>Error page is HTML, not JSON</td><td><code>res.json()</code> throws <code>SyntaxError: Unexpected token &lt;</code></td></tr>
+      <tr><td>Reading the body twice</td><td><code>TypeError: body used already</code></td></tr>
+      <tr><td>POST without the Content-Type header</td><td>The server may not parse your body</td></tr>
+      <tr><td>Server never answers</td><td>fetch waits a long time. Use <code>{ signal: AbortSignal.timeout(5000) }</code></td></tr>
+      <tr><td>Browser calling another domain</td><td><b>CORS</b> error, unless that server allows it (P5-12). Node doesn't check CORS</td></tr>
+    </table></div>
+    <pre><code>JSON.stringify({ d: new Date(), f: () =&gt; 1, u: undefined, n: NaN, s: new Set([1]) })
+<span class="bad">// '{"d":"2026-12-15T…Z","n":null,"s":{}}'
+// Date → string · function and undefined → DROPPED · NaN → null · Set/Map → {}</span>
+JSON.parse("{bad json}")   <span class="bad">// SyntaxError: always try/catch untrusted text</span></code></pre></div>
+</article>
+
+<!-- P1-16 -->
+<article class="concept" id="P1-16">
+  <header><span class="id">P1-16</span><h3>🏁 Mini-project: work-item toolkit in JS</h3></header>
+  <p class="lead">Combines every P1 concept into the <b>core logic of your tracker</b>. Full spec: <a href="../steps/P1-javascript.md">docs/steps/P1-javascript.md</a>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>File</th><th>Contains</th><th>Concepts</th></tr>
+    <tr><td><code>data.js</code></td><td><code>TYPES</code>, <code>STATES</code>, 8 work items with edge cases</td><td>objects, arrays, modules</td></tr>
+    <tr><td><code>workItems.js</code></td><td>pure functions: CRUD, filter, search, reports, workflow</td><td>P1-03 → P1-13</td></tr>
+    <tr><td><code>main.js</code></td><td>runs everything, <code>console.assert</code> checks, immutability proof</td><td>testing mindset</td></tr>
+  </table></div>
+  <div class="box why"><strong>💡 What "pure function" means</strong>
+    <p>(1) Same input → same output. (2) No side effects: no mutating inputs, no printing, no network. Pure functions are trivial to test and to reuse. You'll reuse these in TypeScript (P2), as React state updates (P3) and in the API services (P5).</p></div>
+  <pre><code><span class="c">// Tip: store workflow rules as DATA, not as a chain of if/else</span>
+const TRANSITIONS = {
+  New: ["Active"],
+  Active: ["Resolved", "New"],
+  Resolved: ["Closed", "Active"],
+  Closed: [],
+};
+const canTransition = (from, to) =&gt; TRANSITIONS[from]?.includes(to) ?? false;</code></pre>
+  <div class="box edge"><strong>⚠️ Edge cases your code must handle</strong><ul>
+    <li><code>updateItem</code> / <code>removeItem</code> with an id that doesn't exist → no crash</li>
+    <li><code>filterBy(items, {})</code> → all items · a criterion with value <code>undefined</code> → ignored</li>
+    <li><code>search</code> is case-insensitive, and an empty search text → all items</li>
+    <li><code>totalPoints([])</code> → 0 · <code>countByState([])</code> → <code>{}</code> · <code>nextId([])</code> → 1</li>
+    <li>Items without an <code>assignee</code> → grouped under "Unassigned" (use <code>??</code>)</li>
+    <li>A <code>points: 0</code> item must count as 0 and not be skipped (<code>??</code> vs <code>||</code>!)</li>
+    <li>The original <code>workItems</code> is never changed: prove it with a <code>JSON.stringify</code> snapshot</li>
+  </ul></div>
+  <div class="box tip"><strong>✅ Senior checklist</strong><ul>
+    <li><b>Run every file</b> and compare the output with what you expected before calling it done</li>
+    <li><code>const</code> by default, <code>===</code> only, named exports only</li>
+    <li><code>item</code> for one, <code>items</code> for many. Functions are verbs</li>
+    <li>No <code>console.log</code> in <code>workItems.js</code>: logic doesn't print</li>
+    <li>Functions under about 10 lines. Commit after each step</li>
+  </ul></div>
+</article>
+
+<p class="foot">Concept notes for P0–P1 · Notes for later phases will be added as <code>docs/concepts/pN-…html</code> using the same stylesheet.</p>
+</main>
+</div>
+</body>
+</html>
