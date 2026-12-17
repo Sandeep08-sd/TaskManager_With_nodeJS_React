@@ -31,9 +31,24 @@ console.log("Index of 100 is ",arr.indexOf(100))
  }))*/
 console.log("Using map()   ... ",arr.map((els)=>els*2))
 console.log(arr)
+// using filter()
 console.log("Using filters .... :- ",arr.filter((nums)=>nums%3==0))
 let reduces = arr.reduce((sums,num)=> sums-num, 0   )
-console.log(reduces)
+const arrayList =[
+  {id:1,title:"A",num:1010},
+  {id:2,title:"B",num:1011},
+  {id:3,title:"C",num:1020}
+]
+function removeItems(arrs,id=0){
+  if(!arrs.some((items)=>items.id===id)){
+    console.log(`Not found any item tagged with id ${id}`)
+    return arrs;
+  }
+  return arrs.filter((item)=>item.id!==id);
+}
+console.log("Before filter():- ",arrayList)
+console.log("Checking filter() removed an item matches id: ",removeItems(arrayList,10))
+console.log("Using reduce():- ",reduces)
 const arr2 =[90,30,89,92,45,59]
 console.log("Using find() ", arr2.find(els=>els>30))
 console.log(arr2)
