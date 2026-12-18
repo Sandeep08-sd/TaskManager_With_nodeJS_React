@@ -1,6 +1,6 @@
 // exported data types
 export const TYPES=[ "Epic", "Feature", "UserStory", "Task", "Bug"];
-export const STATES=["New", "Active", "Resolved", "Closed","Fixed","Removed"];
+export const STATES=["New", "Active", "Resolved", "Closed"];
 export const PRIORITY  ={1:'Critical',2:"High",3:"Medium",4:'Low'};
 export const workItems = [
   {
@@ -62,7 +62,7 @@ export const workItems = [
     state: "Resolved",
     priority : 2,
     points: 3,
-    assignee: "",
+    assignee: null,
     tags: ["api", "backend"]
   },
   {
@@ -82,7 +82,7 @@ export const workItems = [
     state: "New",
     priority : 3,
     points: 5,
-    assignee: "",
+    assignee: null,
     tags: ["ui", "modal"]
   },
   {

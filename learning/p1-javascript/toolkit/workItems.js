@@ -44,7 +44,7 @@ export function filterBy(items, criteria) {
       const itemValue = fData[key];
       if (itemValue == null) return false;
 
-      // Case-insensitive partial match (e.g., "Button" matches "Create reusable buttons")
+      //check exact match
       return fData[key] === criteria[key]
     });
   });
@@ -65,7 +65,7 @@ export function search(items, text) {
 }
 
 // 7-Sum of points
-export function totalpoints(items) {
+export function totalPoints(items) {
   return items.reduce((sum, item) => {
     const points = item.points;
     return sum + (Number.isNaN(points) ? 0 : points);
@@ -85,7 +85,7 @@ export function totalpoints(items) {
     },{})
  }
  //9- Sort by priority
- export function sortBypriority(items){
+ export function sortByPriority(items){
     const sortedArray1=[...items].sort((a,b)=>{ 
         const priorityDiff=a.priority - b.priority
         if(priorityDiff !== 0){
