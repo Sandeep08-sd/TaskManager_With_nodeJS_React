@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P2 Concept Notes · TypeScript</title>
+  <link rel="stylesheet" href="concepts.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- ======================= SIDEBAR ======================= -->
+<nav class="toc" aria-label="Contents">
+  <a class="back" href="../../progress/index.html">← Progress tracker</a>
+  <h2>P2 · TypeScript</h2>
+  <ol>
+    <li><a href="#P2-01"><span class="tid">P2-01</span>Why TS: compile vs runtime</a></li>
+    <li><a href="#P2-02"><span class="tid">P2-02</span>tsc, tsx, tsconfig, strict</a></li>
+    <li><a href="#P2-03"><span class="tid">P2-03</span>Basic types &amp; inference</a></li>
+    <li><a href="#P2-04"><span class="tid">P2-04</span>Arrays &amp; tuples</a></li>
+    <li><a href="#P2-05"><span class="tid">P2-05</span>type vs interface</a></li>
+    <li><a href="#P2-06"><span class="tid">P2-06</span>Optional &amp; readonly</a></li>
+    <li><a href="#P2-07"><span class="tid">P2-07</span>Unions &amp; literals ⭐</a></li>
+    <li><a href="#P2-08"><span class="tid">P2-08</span>Narrowing</a></li>
+    <li><a href="#P2-09"><span class="tid">P2-09</span>Discriminated unions</a></li>
+    <li><a href="#P2-10"><span class="tid">P2-10</span>Functions &amp; callbacks</a></li>
+    <li><a href="#P2-11"><span class="tid">P2-11</span>Generics ⭐</a></li>
+    <li><a href="#P2-12"><span class="tid">P2-12</span>Utility types</a></li>
+    <li><a href="#P2-13"><span class="tid">P2-13</span>any, unknown, as</a></li>
+    <li><a href="#P2-14"><span class="tid">P2-14</span>Enums vs unions</a></li>
+    <li><a href="#P2-15"><span class="tid">P2-15</span>Promise&lt;T&gt;</a></li>
+    <li><a href="#P2-16"><span class="tid">P2-16</span>🏁 Mini-project</a></li>
+  </ol>
+  <h2>Other notes</h2>
+  <ol>
+    <li><a href="p0-p1-concepts.html"><span class="tid">P0–P1</span>Setup &amp; JavaScript</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Concept Notes · P2 TypeScript</h1>
+  <p>Every TypeScript concept from the tracker, with <b>why</b> it matters, a <b>example</b> that passes the type checker, and the <b>edge cases</b> that trip people up. Full step-by-step guide with subtopic checklists: <a href="../steps/P2-typescript.md">docs/steps/P2-typescript.md</a>.</p>
+  <p>Ref <code>#chat_Start_01</code> · Snippets were checked with TypeScript 7.1 and <code>strict: true</code>.</p>
+  <div class="legend">
+    <span class="l-why">💡 Why it matters</span>
+    <span class="l-edge">⚠️ Edge cases / gotchas</span>
+    <span class="l-hit">🐞 TS would have caught your P1 bug</span>
+    <span class="l-tip">✅ Senior tip</span>
+  </div>
+</header>
+
+<h2 class="phase-title"><span class="pid">P2</span> TypeScript Fundamentals</h2>
+<p class="phase-sub">JavaScript + a checker that reads your code before it runs. Then the types are erased.</p>
+
+<!-- P2-01 -->
+<article class="concept" id="P2-01">
+  <header><span class="id">P2-01</span><h3>Why TypeScript: compile time vs runtime</h3></header>
+  <p class="lead">TS finds <b>shape</b> mistakes while you type. It can't see data that arrives while the program runs.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Compile time (tsc)</th><th>Runtime (node / browser)</th></tr>
+    <tr><td>When</td><td>Before running, in the editor and CI</td><td>While the program executes</td></tr>
+    <tr><td>Who checks</td><td>The TypeScript checker</td><td>Nobody, unless you write checks</td></tr>
+    <tr><td>Catches</td><td>Wrong types, typos in names, missing returns, possible <code>undefined</code></td><td>Bad API data, invalid user input, logic errors</td></tr>
+    <tr><td>Types exist?</td><td>Yes</td><td><b>No: they are erased</b></td></tr>
+  </table></div>
+  <pre><code><span class="c">// what you write (.ts)</span>
+function formatId(id: number): string { return `#${id}`; }
+<span class="c">// what actually runs (.js): the types are simply removed</span>
+function formatId(id) { return `#${id}`; }</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>In a big codebase, you rename a field and TS shows <b>every</b> place that breaks. Autocomplete knows every field of a work item. Refactoring stops being scary.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>Type check passing ≠ correct program. A wrong sum is still a valid <code>number</code>. You still need tests.</li>
+    <li><code>JSON.parse</code>, <code>fetch().json()</code>, <code>localStorage</code> and form input are not checked at runtime. That's what validation (P2-13, Zod in P5) is for.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 TS would have caught your P1 bugs</strong><ul>
+    <li><code>getById(items, "08")</code> when ids are numbers → <i>Argument of type 'string' is not assignable to parameter of type 'number'</i></li>
+    <li><code>a.priority</code> when the data had <code>Priority</code> → <i>Property 'priority' does not exist. Did you mean 'Priority'?</i></li>
+    <li><code>removeItem</code> with no <code>return</code> → <i>A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value</i></li>
+  </ul></div>
+</article>
+
+<!-- P2-02 -->
+<article class="concept" id="P2-02">
+  <header><span class="id">P2-02</span><h3>Running TS: tsc, tsx, tsconfig.json, strict mode</h3></header>
+  <p class="lead">Two tools, two jobs: one <b>checks</b>, one <b>runs</b>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Command</th><th>Does</th><th>Type checks?</th></tr>
+    <tr><td><code>npx tsc --noEmit</code></td><td>Checks every file in the project; writes nothing</td><td>✅ Yes</td></tr>
+    <tr><td><code>npx tsx file.ts</code></td><td>Strips types and runs the file immediately</td><td>❌ No</td></tr>
+    <tr><td>Vite (P3)</td><td>Strips types and serves to the browser</td><td>❌ No (the editor + <code>tsc</code> do)</td></tr>
+  </table></div>
+  <pre><code>npm install -D typescript tsx @types/node   <span class="c"># -D: needed to develop, not in production</span>
+npm run check                                <span class="c"># "check": "tsc --noEmit" in package.json</span></code></pre>
+  <pre><code>{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,                       <span class="c">// strictNullChecks, noImplicitAny, ...</span>
+    "noUncheckedIndexedAccess": true,     <span class="c">// arr[i] is T | undefined</span>
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts"]
+}</code></pre>
+  <div class="box why"><strong>💡 Why strict</strong>
+    <p>Without <code>strict</code>, <code>null</code> and <code>undefined</code> are allowed everywhere, which hides exactly the crashes you had in P1 (<code>formatItem</code> with no assignee). Non-strict TS gives a false feeling of safety.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>npx tsc</code> <b>before</b> installing <code>typescript</code> downloads an unrelated deprecated package named <code>tsc</code>.</li>
+    <li>TS 6+/7: <code>@types/node</code> is only loaded when listed in <code>"types"</code>. Otherwise: <i>Cannot find name 'process'</i>.</li>
+    <li>A file with type errors still <b>runs</b> with <code>tsx</code>. Don't trust "it runs".</li>
+    <li>Most online tutorials show TS 5. The language is the same; config defaults differ.</li>
+  </ul></div>
+  <div class="box tip"><strong>✅ Senior tip</strong>
+    <p>Keep VS Code's Problems panel open (<code>Ctrl+Shift+M</code>), and run <code>npm run check</code> before every commit. In P8, CI will refuse a push with type errors.</p></div>
+</article>
+
+<!-- P2-03 -->
+<article class="concept" id="P2-03">
+  <header><span class="id">P2-03</span><h3>Basic types &amp; type inference</h3></header>
+  <p class="lead">Annotate the <b>edges</b> (parameters, public return types). Let TS infer the middle.</p>
+  <pre><code>let title = "Fix login";          <span class="c">// string (inferred)</span>
+const state = "New";              <span class="c">// "New": a literal type, because const can't change</span>
+let points: number;               <span class="c">// annotate: no value yet</span>
+const tags: string[] = [];        <span class="c">// annotate empty arrays</span>
+function double(n: number) {      <span class="c">// parameters: always annotate</span>
+  return n * 2;                   <span class="c">// return type inferred: number</span>
+}</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Meaning</th></tr>
+    <tr><td><code>string</code>, <code>number</code>, <code>boolean</code></td><td>The usual primitives (<code>number</code> covers ints and decimals)</td></tr>
+    <tr><td><code>null</code>, <code>undefined</code></td><td>Separate types under <code>strict</code></td></tr>
+    <tr><td><code>any</code></td><td>Turns checking <b>off</b>. Avoid</td></tr>
+    <tr><td><code>unknown</code></td><td>"Could be anything": you must check before use (P2-13)</td></tr>
+    <tr><td><code>void</code></td><td>A function whose return value isn't used</td></tr>
+    <tr><td><code>never</code></td><td>Can't happen: a function that always throws, an impossible branch (P2-09)</td></tr>
+  </table></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>const x = []</code> infers a useless type. Annotate empty arrays and objects.</li>
+    <li><code>let s = "New"</code> is <code>string</code>, not <code>"New"</code>. This matters when passing it to a function that wants a <code>State</code>.</li>
+    <li>Over-annotating (<code>const n: number = 5</code>) is noise, not safety.</li>
+  </ul></div>
+  <div class="box tip"><strong>✅ Senior tip</strong><p><b>Hover</b> is your best teacher: hover any variable in VS Code to see what TS thinks it is.</p></div>
+</article>
+
+<!-- P2-04 -->
+<article class="concept" id="P2-04">
+  <header><span class="id">P2-04</span><h3>Arrays &amp; tuples</h3></header>
+  <p class="lead">An array = any length, one element type. A tuple = fixed length, a type per position.</p>
+  <pre><code>const tags: string[] = ["ui", "auth"];          <span class="c">// same as Array&lt;string&gt;</span>
+const ids: readonly number[] = [1, 2, 3];
+ids.push(4);                                     <span class="c">// ❌ 'push' does not exist on 'readonly number[]'</span>
+
+const mixed: (string | number)[] = ["a", 1];    <span class="c">// each element: string OR number</span>
+const either: string[] | number[] = [1, 2];     <span class="c">// the WHOLE array is one or the other</span>
+
+const entry: [state: string, count: number] = ["Active", 4];   <span class="c">// named tuple</span>
+const [state, count] = entry;                                   <span class="c">// string, number</span>
+
+const STATES = ["New", "Active", "Resolved", "Closed"] as const;
+type State = (typeof STATES)[number];           <span class="c">// "New" | "Active" | "Resolved" | "Closed"</span>
+
+const names = items.map((i) =&gt; i.assignee).filter((a): a is string =&gt; a !== undefined);</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p><code>useState</code> returns a tuple: <code>const [items, setItems] = useState&lt;WorkItem[]&gt;([])</code>. <code>Object.entries</code> returns <code>[key, value][]</code>. You'll read tuples every day in React.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>return [value, setValue]</code> is inferred as an <b>array</b> <code>(A | B)[]</code>, not a tuple. Annotate the return type or add <code>as const</code>.</li>
+    <li>With <code>noUncheckedIndexedAccess</code>, <code>items[0]</code> is <code>WorkItem | undefined</code>. That's correct: the array might be empty.</li>
+    <li><code>.filter(x =&gt; x !== undefined)</code> didn't narrow in older TS; TS 5.5+ infers the guard automatically for simple cases. Write the explicit guard when unsure.</li>
+    <li><code>readonly</code> is compile-time only: at runtime the array can still be mutated by plain JS.</li>
+  </ul></div>
+</article>
+
+<!-- P2-05 -->
+<article class="concept" id="P2-05">
+  <header><span class="id">P2-05</span><h3>Object types: <code>type</code> alias vs <code>interface</code></h3></header>
+  <p class="lead">Both describe object shapes. <code>type</code> can also name unions, tuples and functions.</p>
+  <pre><code>type WorkItem = { id: number; title: string; points: number };
+
+interface Bug extends WorkItem { severity: 1 | 2 | 3 }          <span class="c">// extend with interface</span>
+type BugT = WorkItem &amp; { severity: 1 | 2 | 3 };                <span class="c">// same with intersection</span>
+
+type State = "New" | "Active";      <span class="c">// only `type` can do this</span>
+type Pair = [string, number];       <span class="c">// ...and this</span>
+
+const w: WorkItem = { id: 1, title: "A", points: 3, colour: "red" };
+<span class="c">//                                                 ^^^^^^ ❌ excess property</span></code></pre>
+  <div class="table-wrap"><table>
+    <tr><th></th><th><code>type</code></th><th><code>interface</code></th></tr>
+    <tr><td>Object shapes</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Unions, tuples, functions, mapped types</td><td>✅</td><td>❌</td></tr>
+    <tr><td>Extending</td><td><code>&amp;</code></td><td><code>extends</code> (clearer errors)</td></tr>
+    <tr><td>Declaration merging</td><td>❌</td><td>✅ (two declarations merge, rarely wanted)</td></tr>
+  </table></div>
+  <div class="box why"><strong>💡 Structural typing</strong>
+    <p>TS compares <b>shapes</b>, not names. Any object with <code>id</code>, <code>title</code> and <code>points</code> of the right types <i>is</i> a <code>WorkItem</code>, even if it was never declared as one. C# and Java compare names; TS doesn't.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>Excess property checks only apply to <b>fresh object literals</b>. Put the object in a variable first, and the extra key is accepted.</li>
+    <li>That's how a client can send <code>{ ...item, isAdmin: true }</code> through a typed function. Types don't strip fields: validation must (P1-17, P5).</li>
+  </ul></div>
+  <div class="box tip"><strong>✅ Senior tip</strong><p>Pick one style per project and stick with it. This project: <code>type</code> by default.</p></div>
+</article>
+
+<!-- P2-06 -->
+<article class="concept" id="P2-06">
+  <header><span class="id">P2-06</span><h3>Optional &amp; readonly properties</h3></header>
+  <p class="lead"><code>?</code> = may be missing. <code>readonly</code> = can't be reassigned.</p>
+  <pre><code>type WorkItem = {
+  readonly id: number;
+  title: string;
+  assignee?: string;            <span class="c">// string | undefined</span>
+};
+function owner(item: WorkItem) {
+  return item.assignee.toUpperCase();                   <span class="c">// ❌ possibly 'undefined'</span>
+  return item.assignee?.toUpperCase() ?? "UNASSIGNED";  <span class="c">// ✅</span>
+}
+const w: WorkItem = { id: 1, title: "A" };
+w.id = 2;                       <span class="c">// ❌ read-only property</span></code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>Declared as</th><th>Key must exist?</th><th>Means</th></tr>
+    <tr><td><code>assignee?: string</code></td><td>No</td><td>"not set"</td></tr>
+    <tr><td><code>assignee: string | undefined</code></td><td>Yes</td><td>"set, maybe to undefined" (unusual)</td></tr>
+    <tr><td><code>assignee: string | null</code></td><td>Yes</td><td>"intentionally empty": matches a SQL <code>NULL</code></td></tr>
+  </table></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>readonly</code> is <b>shallow</b>: a <code>readonly tags: string[]</code> can't be reassigned, but <code>tags.push()</code> still works. Use <code>readonly string[]</code> too.</li>
+    <li><code>readonly</code> doesn't exist at runtime. It isn't <code>Object.freeze</code>.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 TS would have caught your P1 bug</strong>
+    <p><code>formatItem</code> crashed with "Cannot read properties of undefined (reading 'split')" for items without an assignee. With <code>assignee?: string</code>, <code>item.assignee.split("@")</code> is a compile error, so the crash is found before running.</p></div>
+</article>
+
+<!-- P2-07 -->
+<article class="concept" id="P2-07">
+  <header><span class="id">P2-07</span><h3>Union &amp; literal types ⭐</h3></header>
+  <p class="lead">A closed set of allowed values. The most useful TS feature for business rules.</p>
+  <pre><code>export const STATES = ["New", "Active", "Resolved", "Closed"] as const;   <span class="c">// runtime list</span>
+export type State = (typeof STATES)[number];                              <span class="c">// type, derived</span>
+type Priority = 1 | 2 | 3 | 4;
+
+function setState(state: State) {}
+setState("Active");     <span class="c">// ✅</span>
+setState("Actve");      <span class="c">// ❌ '"Actve"' is not assignable to type 'State'</span>
+
+type ItemKey = `BUG-${number}`;          <span class="c">// template literal type</span>
+const k: ItemKey = "BUG-7";              <span class="c">// ✅</span></code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>Typos in states, types and roles become compile errors. Autocomplete lists the valid values. When you add <code>"Blocked"</code> to <code>STATES</code>, TS shows every <code>switch</code> that needs updating.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>Without <code>as const</code>, <code>STATES</code> is just <code>string[]</code> and the derived type is <code>string</code>: useless.</li>
+    <li><code>STATES.includes(someString)</code> is a type error, because <code>includes</code> wants a <code>State</code>. Fix it with a type guard (P2-08).</li>
+    <li>Don't write the values twice (a type <i>and</i> an array). They drift apart.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 TS would have caught your P1 bug</strong>
+    <p>Your P1-16 data had extra states <code>"Fixed"</code> and <code>"Removed"</code> that <code>canTransition</code> didn't know. With <code>state: State</code>, they couldn't exist in the data.</p></div>
+</article>
+
+<!-- P2-08 -->
+<article class="concept" id="P2-08">
+  <header><span class="id">P2-08</span><h3>Narrowing: <code>typeof</code>, <code>in</code>, equality, <code>instanceof</code>, type guards</h3></header>
+  <p class="lead">TS follows your <code>if</code>s and narrows the type inside each branch.</p>
+  <pre><code>function label(v: string | number) {
+  if (typeof v === "number") return v.toFixed(0);   <span class="c">// number here</span>
+  return v.toUpperCase();                            <span class="c">// string here</span>
+}
+
+if ("severity" in item) { /* item is Bug */ }
+try { ... } catch (e) { if (e instanceof HttpError) e.status; }
+
+function isState(value: string): value is State {   <span class="c">// user-defined type guard</span>
+  return (STATES as readonly string[]).includes(value);
+}
+if (isState(input)) setState(input);                 <span class="c">// ✅ input: State</span></code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>Technique</th><th>Use for</th></tr>
+    <tr><td><code>typeof x === "string"</code></td><td>primitives</td></tr>
+    <tr><td><code>x === null</code>, <code>x === "New"</code></td><td>specific values</td></tr>
+    <tr><td><code>"key" in x</code></td><td>object shapes in a union</td></tr>
+    <tr><td><code>x instanceof Cls</code></td><td>class instances, errors</td></tr>
+    <tr><td><code>Array.isArray(x)</code></td><td>arrays (<code>typeof [] === "object"</code>!)</td></tr>
+    <tr><td><code>x is T</code> function</td><td>reusable custom checks</td></tr>
+  </table></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>if (points)</code> narrows away <code>undefined</code> but also skips <code>0</code>. The same <code>||</code> vs <code>??</code> trap as P1-11.</li>
+    <li><code>typeof null === "object"</code>. Always check <code>x !== null</code> as well.</li>
+    <li>A type guard is a promise you make. If its body is wrong, TS believes you anyway.</li>
+  </ul></div>
+</article>
+
+<!-- P2-09 -->
+<article class="concept" id="P2-09">
+  <header><span class="id">P2-09</span><h3>Discriminated unions &amp; exhaustive <code>switch</code> (<code>never</code>)</h3></header>
+  <p class="lead">A union of shapes with a shared literal tag. <code>switch</code> on the tag, and TS knows the exact shape.</p>
+  <pre><code>type Action =
+  | { type: "added"; item: WorkItem }
+  | { type: "removed"; id: number };
+
+function reducer(items: WorkItem[], action: Action): WorkItem[] {
+  switch (action.type) {
+    case "added":   return [...items, action.item];               <span class="c">// action.item exists</span>
+    case "removed": return items.filter((i) =&gt; i.id !== action.id);
+    default: {
+      const _exhaustive: never = action;   <span class="c">// ❌ compile error if a case is missing</span>
+      return items;
+    }
+  }
+}
+
+type Result&lt;T, E&gt; = { ok: true; value: T } | { ok: false; error: E };
+type Loadable&lt;T&gt; =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "success"; data: T };</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>This is exactly how React <code>useReducer</code> actions (P3-20) and loading states are typed. Add a new action and forget to handle it, and the build fails instead of the user's screen.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>{ loading: boolean; error?: string; data?: T }</code> allows impossible combinations (loading <i>and</i> error). Discriminated unions don't.</li>
+    <li>The discriminant must be a <b>literal</b> type. <code>type: string</code> doesn't narrow anything.</li>
+    <li>Destructuring <code>const { type } = action</code> before the switch can lose the narrowing on <code>action</code> in older code. Switch on <code>action.type</code> directly.</li>
+  </ul></div>
+</article>
+
+<!-- P2-10 -->
+<article class="concept" id="P2-10">
+  <header><span class="id">P2-10</span><h3>Typing functions &amp; callbacks</h3></header>
+  <p class="lead">Parameters always typed. Return types written out for exported functions.</p>
+  <pre><code>type Listener = (items: readonly WorkItem[]) =&gt; void;
+type Unsubscribe = () =&gt; void;
+
+export function subscribe(listener: Listener): Unsubscribe { ... }
+
+export function totalPoints(items: readonly WorkItem[]): number {
+  return items.reduce((sum, item) =&gt; sum + item.points, 0);   <span class="c">// sum, item: inferred</span>
+}
+
+function countWhere(items: WorkItem[], predicate: (item: WorkItem) =&gt; boolean): number {
+  return items.filter(predicate).length;
+}
+countWhere(items, (i) =&gt; i.state === "Active");   <span class="c">// i: WorkItem (contextual typing)</span>
+
+function addTags(item: WorkItem, ...tags: string[]): WorkItem { ... }   <span class="c">// rest parameter</span></code></pre>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>A <code>void</code> callback type doesn't forbid returning a value. <code>forEach(x =&gt; arr.push(x))</code> is fine.</li>
+    <li>Optional parameters must come after required ones.</li>
+    <li>Inferred return types can silently change when you edit the body. Explicit return types on exported functions act as a contract.</li>
+  </ul></div>
+  <div class="box hit"><strong>🐞 TS would have caught your P1 bug</strong>
+    <p><code>removeItem</code>, <code>totalPoints</code> and <code>sortByPriority</code> all forgot <code>return</code> in P1-16. With a declared return type, each is a compile error.</p></div>
+</article>
+
+<!-- P2-11 -->
+<article class="concept" id="P2-11">
+  <header><span class="id">P2-11</span><h3>Generics ⭐</h3></header>
+  <p class="lead">A type parameter <code>&lt;T&gt;</code> is a variable for a type. One function, many types, no <code>any</code>.</p>
+  <pre><code>function first&lt;T&gt;(items: readonly T[]): T | undefined { return items[0]; }
+first([1, 2]);        <span class="c">// number | undefined (T inferred)</span>
+first(["a"]);         <span class="c">// string | undefined</span>
+
+function getById&lt;T extends { id: number }&gt;(items: readonly T[], id: number): T | undefined {
+  return items.find((item) =&gt; item.id === id);     <span class="c">// allowed: T has an id</span>
+}
+
+function pluck&lt;T, K extends keyof T&gt;(items: readonly T[], key: K): T[K][] {
+  return items.map((item) =&gt; item[key]);
+}
+pluck(workItems, "title");    <span class="c">// string[]</span>
+pluck(workItems, "titel");    <span class="c">// ❌ not a key of WorkItem</span>
+
+type ApiResponse&lt;T&gt; = { data: T; status: number };</code></pre>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>You already use generics: <code>Array&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>, <code>Record&lt;K, V&gt;</code>. In React: <code>useState&lt;WorkItem[]&gt;([])</code>. In P5: <code>request&lt;WorkItem&gt;("/items/1")</code>.</p></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>An unconstrained <code>T</code> means "anything", so <code>item.id</code> is an error. Add <code>extends</code>.</li>
+    <li>If <code>T</code> is used only once in a signature, you don't need a generic: use the concrete type.</li>
+    <li>You rarely write <code>&lt;T&gt;</code> when <i>calling</i>. Let inference work. Write it when the argument is empty (<code>useState&lt;WorkItem[]&gt;([])</code>).</li>
+  </ul></div>
+</article>
+
+<!-- P2-12 -->
+<article class="concept" id="P2-12">
+  <header><span class="id">P2-12</span><h3>Utility types</h3></header>
+  <p class="lead">Build new types from one source type, instead of copy-pasting shapes.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Utility</th><th>Result</th><th>Tracker use</th></tr>
+    <tr><td><code>Partial&lt;T&gt;</code></td><td>all keys optional</td><td>changes in <code>updateItem</code></td></tr>
+    <tr><td><code>Required&lt;T&gt;</code></td><td>all keys required</td><td>after defaults are applied</td></tr>
+    <tr><td><code>Readonly&lt;T&gt;</code></td><td>all keys readonly (shallow)</td><td>state you must not mutate</td></tr>
+    <tr><td><code>Pick&lt;T, K&gt;</code></td><td>only keys K</td><td>card preview: id, title, state</td></tr>
+    <tr><td><code>Omit&lt;T, K&gt;</code></td><td>all except K</td><td>new item without <code>id</code></td></tr>
+    <tr><td><code>Record&lt;K, V&gt;</code></td><td>object with keys K, values V</td><td><code>Record&lt;State, number&gt;</code></td></tr>
+    <tr><td><code>ReturnType&lt;F&gt;</code> / <code>Parameters&lt;F&gt;</code></td><td>types from a function</td><td>reuse a library's types</td></tr>
+    <tr><td><code>Awaited&lt;P&gt;</code></td><td>what a Promise resolves to</td><td>async helpers</td></tr>
+    <tr><td><code>NonNullable</code>, <code>Exclude</code>, <code>Extract</code></td><td>remove/keep union members</td><td><code>Exclude&lt;State, "Closed"&gt;</code> = open states</td></tr>
+  </table></div>
+  <pre><code>type NewWorkItem     = Omit&lt;WorkItem, "id"&gt;;
+type WorkItemChanges = Partial&lt;Omit&lt;WorkItem, "id"&gt;&gt;;
+type CountByState    = Record&lt;State, number&gt;;
+type OpenState       = Exclude&lt;State, "Resolved" | "Closed"&gt;;   <span class="c">// "New" | "Active"</span></code></pre>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>Record&lt;State, number&gt;</code> requires <b>all</b> keys, so <code>{}</code> doesn't fit. Use <code>Partial&lt;Record&lt;...&gt;&gt;</code> if keys can be missing.</li>
+    <li><code>Omit</code> doesn't complain about a misspelled key (<code>Omit&lt;WorkItem, "idd"&gt;</code> compiles). Double-check the key names.</li>
+    <li><code>Partial</code> also allows <code>{}</code>: an update with no changes. Decide if that's OK.</li>
+  </ul></div>
+</article>
+
+<!-- P2-13 -->
+<article class="concept" id="P2-13">
+  <header><span class="id">P2-13</span><h3><code>any</code> vs <code>unknown</code>, assertions (<code>as</code>), <code>satisfies</code></h3></header>
+  <p class="lead"><code>any</code> switches the checker off. <code>unknown</code> makes you check first.</p>
+  <pre><code>const raw: unknown = JSON.parse(text);
+raw.title;                          <span class="c">// ❌ 'raw' is of type 'unknown'</span>
+const lie = raw as WorkItem;        <span class="c">// compiles, but nothing was checked 😱</span>
+
+function isWorkItem(v: unknown): v is WorkItem {
+  return typeof v === "object" &amp;&amp; v !== null
+    &amp;&amp; "id" in v &amp;&amp; typeof v.id === "number"
+    &amp;&amp; "title" in v &amp;&amp; typeof v.title === "string";
+}
+if (isWorkItem(raw)) raw.title;     <span class="c">// ✅ checked, then used</span>
+
+<span class="c">// satisfies: check the shape, but keep the precise inferred type</span>
+const TRANSITIONS = {
+  New: ["Active"], Active: ["Resolved", "New"], Resolved: ["Closed", "Active"], Closed: [],
+} satisfies Record&lt;State, State[]&gt;;</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th></th><th><code>any</code></th><th><code>unknown</code></th><th><code>as T</code></th></tr>
+    <tr><td>Checks?</td><td>Off</td><td>You must narrow</td><td>You claim it; TS trusts you</td></tr>
+    <tr><td>Spreads?</td><td>Yes, silently</td><td>No</td><td>-</td></tr>
+    <tr><td>Use for</td><td>Almost never</td><td>Data from outside</td><td>When you know more than TS (with a comment)</td></tr>
+  </table></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li><code>JSON.parse</code> and <code>res.json()</code> return <code>any</code>. Assign them to <code>unknown</code> immediately.</li>
+    <li><code>catch (e)</code> gives <code>e: unknown</code>. Use <code>e instanceof Error</code>. Never <code>catch (e: any)</code>.</li>
+    <li><code>value!</code> (non-null assertion) is an <code>as</code> in disguise.</li>
+    <li><code>as const</code> isn't dangerous. It only makes types <i>narrower</i>.</li>
+  </ul></div>
+  <div class="box why"><strong>💡 Why it matters</strong>
+    <p>The API boundary is where types are a lie unless you validate. That's why P1-17 has <code>validateWorkItem</code>, and why the server will validate with Zod (P5-07) even though the client is TS.</p></div>
+</article>
+
+<!-- P2-14 -->
+<article class="concept" id="P2-14">
+  <header><span class="id">P2-14</span><h3>Enums vs union types</h3></header>
+  <p class="lead">Enums are one of the few TS features that generate runtime code. Modern TS prefers unions.</p>
+  <pre><code><span class="c">// Enum</span>
+enum StateEnum { New = "New", Active = "Active" }
+setState(StateEnum.Active);       <span class="c">// must import StateEnum everywhere</span>
+
+<span class="c">// Union + as const (this project's choice)</span>
+const STATES = ["New", "Active", "Resolved", "Closed"] as const;
+type State = (typeof STATES)[number];
+setState("Active");               <span class="c">// just a string, matches JSON from the API</span>
+
+const PRIORITY_LABEL = { 1: "Critical", 2: "High", 3: "Medium", 4: "Low" } as const satisfies Record&lt;Priority, string&gt;;</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>enum</th><th>union + as const</th></tr>
+    <tr><td>Runtime code</td><td>Yes (an object)</td><td>Only the array you wrote</td></tr>
+    <tr><td>Values in JSON</td><td>Need mapping (numeric enums)</td><td>Match directly</td></tr>
+    <tr><td>Node type-stripping / <code>erasableSyntaxOnly</code></td><td>❌ Not supported</td><td>✅</td></tr>
+    <tr><td>Familiar to C#/Java devs</td><td>✅</td><td>Takes a day to get used to</td></tr>
+  </table></div>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>Numeric enums create a reverse mapping (<code>Enum[0] === "New"</code>), and older TS versions accepted any number.</li>
+    <li><code>const enum</code> breaks with tools that compile one file at a time (Vite, tsx).</li>
+  </ul></div>
+</article>
+
+<!-- P2-15 -->
+<article class="concept" id="P2-15">
+  <header><span class="id">P2-15</span><h3>Typing async code: <code>Promise&lt;T&gt;</code></h3></header>
+  <p class="lead">An <code>async</code> function always returns a <code>Promise</code>. <code>await</code> unwraps it.</p>
+  <pre><code>async function getCount(): Promise&lt;number&gt; { return 5; }   <span class="c">// returns Promise&lt;number&gt;, not number</span>
+
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(message); this.name = "HttpError"; this.status = status;
+  }
+}
+
+async function request&lt;T&gt;(path: string): Promise&lt;T&gt; {
+  const res = await fakeFetch(path);
+  if (!res.ok) throw new HttpError(res.status, `Request failed: ${path}`);
+  return (await res.json()) as T;          <span class="c">// ⚠️ an assertion: nothing checks the body</span>
+}
+
+const [items, users] = await Promise.all([request&lt;WorkItem[]&gt;("/items"), request&lt;User[]&gt;("/users")]);
+<span class="c">//     ^ WorkItem[]  ^ User[]   (Promise.all keeps the tuple types)</span>
+
+const results = await Promise.allSettled([request&lt;WorkItem&gt;("/items/1")]);
+for (const r of results) {
+  if (r.status === "fulfilled") r.value;   <span class="c">// a discriminated union (P2-09)</span>
+  else r.reason;                           <span class="c">// unknown-ish: narrow it</span>
+}</code></pre>
+  <div class="box edge"><strong>⚠️ Edge cases</strong><ul>
+    <li>A forgotten <code>await</code> gives you a <code>Promise&lt;WorkItem[]&gt;</code>. TS catches it as soon as you use <code>.map</code> on it, but not if you just log it.</li>
+    <li>A promise that's never awaited (a "floating promise") hides errors. The ESLint rule <code>no-floating-promises</code> finds them.</li>
+    <li><code>request&lt;T&gt;</code> lets the <i>caller</i> pick <code>T</code>, but nothing checks the response. Convenient, not safe.</li>
+  </ul></div>
+  <div class="box tip"><strong>✅ Senior tip</strong><p>Return types of async functions are worth writing explicitly. When the server changes, you want the error at the API layer, not in 20 components.</p></div>
+</article>
+
+<!-- P2-16 -->
+<article class="concept" id="P2-16">
+  <header><span class="id">P2-16</span><h3>🏁 Mini-project: the toolkit in TypeScript</h3></header>
+  <p class="lead">Convert your P1-16 toolkit and watch TS catch the bugs you fixed by hand. Full spec: <a href="../steps/P2-typescript.md">docs/steps/P2-typescript.md</a>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>File</th><th>Contains</th><th>Concepts</th></tr>
+    <tr><td><code>types.ts</code></td><td><code>STATES</code>, <code>State</code>, <code>WorkItem</code>, <code>NewWorkItem</code>, <code>Result</code>, <code>TRANSITIONS</code></td><td>P2-04 → P2-07, P2-12, P2-13</td></tr>
+    <tr><td><code>data.ts</code></td><td>typed sample data</td><td>excess property checks</td></tr>
+    <tr><td><code>workItems.ts</code></td><td>the 14 functions + <code>groupBy&lt;T,K&gt;</code>, <code>sortBy</code>, <code>isState</code>, <code>changeState</code> returning a <code>Result</code></td><td>P2-08 → P2-11</td></tr>
+    <tr><td><code>validation.ts</code></td><td><code>validateWorkItem(input: unknown)</code></td><td>P2-08, P2-13</td></tr>
+    <tr><td><code>main.ts</code></td><td>runtime asserts + <code>@ts-expect-error</code> compile-time tests</td><td>testing mindset</td></tr>
+  </table></div>
+  <pre><code><span class="c">// Compile-time tests: if this line ever compiles, tsc reports "Unused '@ts-expect-error' directive"</span>
+<span class="c">// @ts-expect-error  ids are numbers (the P1-16 "08" bug)</span>
+getById(workItems, "08");
+<span class="c">// @ts-expect-error  "Fixed" is not a State</span>
+changeState(workItems, 1, "Fixed");</code></pre>
+  <div class="box tip"><strong>✅ Done when</strong><ul>
+    <li><code>npm run check</code> → 0 errors, and <code>npx tsx toolkit/main.ts</code> → no assert failures</li>
+    <li>No <code>any</code>. Every <code>as</code> has a comment saying why it's safe</li>
+    <li>States, types and priorities are written <b>once</b>; every type is derived from them</li>
+    <li>At least 8 <code>@ts-expect-error</code> tests, one per bug class</li>
+  </ul></div>
+</article>
+
+<p class="foot">Concept notes for P2 · Same stylesheet as <a href="p0-p1-concepts.html">P0–P1</a>.</p>
+</main>
+</div>
+</body>
+</html>

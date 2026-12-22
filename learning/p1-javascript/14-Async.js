@@ -174,3 +174,31 @@ main().catch(error => {
 // synchronous code to continue while the download is pending.
 
 console.log("This logs right away while download is pending.");
+// 
+//
+//Sandeep's promise() calls
+function fecthItem(itemID){
+    console.log(`Fetching items please wait`);
+    return new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+            const db={
+                "Bug-07":{id:10109,state:"New",title:"Login Issue"},
+                "Bug-08":{id:1021, state:"Active", title:"Button-failure"}
+            }
+            const item = db[itemId]
+            if(item){
+                resolve(item);
+            }else{
+                reject(new Error(`Item ${itemID} not found`));
+            }
+        },2000);
+    })
+}
+async function fetchItemSummay(itemId){
+    const item = await fecthItem(itemId)
+    .then((item)=>{
+        console.log(`Raw item recieved : ${item.id}`)
+        return `${item.state} (${item.title})`;
+    });
+    .then((text)=> text.toUpperCase());
+}

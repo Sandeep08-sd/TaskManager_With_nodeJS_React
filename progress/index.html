@@ -88,7 +88,8 @@
       <li class="task" data-id="P1-13" data-done="2026-12-16"><label><input type="checkbox" checked><span class="tid">P1-13</span><span class="tt">Classes &amp; this (reading level)</span></label></li>
       <li class="task" data-id="P1-14" data-done="2026-12-16"><label><input type="checkbox" checked><span class="tid">P1-14</span><span class="tt">Promises, async/await, try/catch ⭐</span></label></li>
       <li class="task" data-id="P1-15" data-done="2026-12-16"><label><input type="checkbox" checked><span class="tid">P1-15</span><span class="tt">fetch &amp; JSON<small>fetch doesn't throw on 404/500</small></span></label></li>
-      <li class="task project" data-id="P1-16"><label><input type="checkbox"><span class="tid">P1-16</span><span class="tt">🏁 Mini-project: work-item toolkit in JS</span></label></li>
+      <li class="task project" data-id="P1-16" data-done="2026-12-18"><label><input type="checkbox" checked><span class="tid">P1-16</span><span class="tt">🏁 Mini-project: work-item toolkit in JS</span></label></li>
+      <li class="task project" data-id="P1-17" data-note="Started (Dec 19): fakeServer.js begun (db as JSON string ✅, delay + response helpers started). Fix: users emails must match item assignees; json() method on response. Other 5 files empty"><label><input type="checkbox"><span class="tid">P1-17</span><span class="tt">🏁 Mini-project 2: Board service<small>fake API → client → store → Kanban board · all P1 concepts</small></span></label></li>
     </ol>
   </section>
 
@@ -97,26 +98,26 @@
     <header>
       <h2><span class="pid">P2</span> TypeScript Fundamentals</h2>
       <p>Types that catch bugs before you run the code.</p>
-      <span class="guide pending">Guide written when you finish P1</span>
+      <span class="guide"><a href="../docs/steps/P2-typescript.md">Guide: docs/steps/P2-typescript.md</a> · <a href="../docs/concepts/p2-concepts.html#P2-01">📘 Concept notes (examples, why, edge cases)</a></span>
       <div class="bar"><span></span></div><span class="count"></span>
     </header>
     <ol>
-      <li class="task" data-id="P2-01"><label><input type="checkbox"><span class="tid">P2-01</span><span class="tt">Why TypeScript: compile time vs runtime</span></label></li>
-      <li class="task" data-id="P2-02"><label><input type="checkbox"><span class="tid">P2-02</span><span class="tt">Running TS: tsc, tsx, tsconfig, strict mode</span></label></li>
-      <li class="task" data-id="P2-03"><label><input type="checkbox"><span class="tid">P2-03</span><span class="tt">Basic types &amp; type inference</span></label></li>
-      <li class="task" data-id="P2-04"><label><input type="checkbox"><span class="tid">P2-04</span><span class="tt">Arrays &amp; tuples</span></label></li>
-      <li class="task" data-id="P2-05"><label><input type="checkbox"><span class="tid">P2-05</span><span class="tt">Object types: type alias vs interface</span></label></li>
-      <li class="task" data-id="P2-06"><label><input type="checkbox"><span class="tid">P2-06</span><span class="tt">Optional &amp; readonly properties</span></label></li>
-      <li class="task" data-id="P2-07"><label><input type="checkbox"><span class="tid">P2-07</span><span class="tt">Union &amp; literal types ⭐<small>'New' | 'Active' | 'Closed'</small></span></label></li>
-      <li class="task" data-id="P2-08"><label><input type="checkbox"><span class="tid">P2-08</span><span class="tt">Narrowing: typeof, in, equality checks</span></label></li>
-      <li class="task" data-id="P2-09"><label><input type="checkbox"><span class="tid">P2-09</span><span class="tt">Discriminated unions &amp; exhaustive switch (never)</span></label></li>
-      <li class="task" data-id="P2-10"><label><input type="checkbox"><span class="tid">P2-10</span><span class="tt">Typing functions &amp; callbacks</span></label></li>
-      <li class="task" data-id="P2-11"><label><input type="checkbox"><span class="tid">P2-11</span><span class="tt">Generics ⭐<small>How useState&lt;T&gt; works</small></span></label></li>
-      <li class="task" data-id="P2-12"><label><input type="checkbox"><span class="tid">P2-12</span><span class="tt">Utility types: Partial, Pick, Omit, Record</span></label></li>
-      <li class="task" data-id="P2-13"><label><input type="checkbox"><span class="tid">P2-13</span><span class="tt">any vs unknown, type assertions (as)</span></label></li>
-      <li class="task" data-id="P2-14"><label><input type="checkbox"><span class="tid">P2-14</span><span class="tt">Enums vs union types</span></label></li>
-      <li class="task" data-id="P2-15"><label><input type="checkbox"><span class="tid">P2-15</span><span class="tt">Typing async code: Promise&lt;T&gt;</span></label></li>
-      <li class="task project" data-id="P2-16"><label><input type="checkbox"><span class="tid">P2-16</span><span class="tt">🏁 Mini-project: convert the toolkit to TS + workflow rules</span></label></li>
+      <li class="task" data-id="P2-01"><label><input type="checkbox"><span class="tid">P2-01</span><span class="tt">Why TypeScript: compile time vs runtime<small>types are erased · what TS can't check (API data, input)</small></span></label></li>
+      <li class="task" data-id="P2-02"><label><input type="checkbox"><span class="tid">P2-02</span><span class="tt">Running TS: tsc, tsx, tsconfig, strict mode<small>tsc checks, tsx runs · strict · noUncheckedIndexedAccess · types:[node]</small></span></label></li>
+      <li class="task" data-id="P2-03"><label><input type="checkbox"><span class="tid">P2-03</span><span class="tt">Basic types &amp; type inference<small>primitives · annotate params · let vs const literals · any/unknown/void/never</small></span></label></li>
+      <li class="task" data-id="P2-04"><label><input type="checkbox"><span class="tid">P2-04</span><span class="tt">Arrays &amp; tuples<small>T[] · readonly arrays · union arrays · named tuples · as const · filter type guards</small></span></label></li>
+      <li class="task" data-id="P2-05"><label><input type="checkbox"><span class="tid">P2-05</span><span class="tt">Object types: type alias vs interface<small>extends vs &amp; · excess property checks · structural typing · Record</small></span></label></li>
+      <li class="task" data-id="P2-06"><label><input type="checkbox"><span class="tid">P2-06</span><span class="tt">Optional &amp; readonly properties<small>? vs | undefined vs | null · readonly is shallow &amp; compile-time only</small></span></label></li>
+      <li class="task" data-id="P2-07"><label><input type="checkbox"><span class="tid">P2-07</span><span class="tt">Union &amp; literal types ⭐<small>'New' | 'Active' · derive type from as const array · template literal types</small></span></label></li>
+      <li class="task" data-id="P2-08"><label><input type="checkbox"><span class="tid">P2-08</span><span class="tt">Narrowing: typeof, in, equality checks<small>instanceof · Array.isArray · truthiness trap · custom type guards (x is T)</small></span></label></li>
+      <li class="task" data-id="P2-09"><label><input type="checkbox"><span class="tid">P2-09</span><span class="tt">Discriminated unions &amp; exhaustive switch (never)<small>reducer actions · Result type · loading states · impossible states</small></span></label></li>
+      <li class="task" data-id="P2-10"><label><input type="checkbox"><span class="tid">P2-10</span><span class="tt">Typing functions &amp; callbacks<small>return types · function types · contextual typing · rest/optional params</small></span></label></li>
+      <li class="task" data-id="P2-11"><label><input type="checkbox"><span class="tid">P2-11</span><span class="tt">Generics ⭐<small>&lt;T&gt; · inference · constraints (extends) · keyof &amp; T[K] · how useState&lt;T&gt; works</small></span></label></li>
+      <li class="task" data-id="P2-12"><label><input type="checkbox"><span class="tid">P2-12</span><span class="tt">Utility types: Partial, Pick, Omit, Record<small>Required · Readonly · Exclude · ReturnType · Awaited · combining them</small></span></label></li>
+      <li class="task" data-id="P2-13"><label><input type="checkbox"><span class="tid">P2-13</span><span class="tt">any vs unknown, type assertions (as)<small>JSON.parse is any · validate at the boundary · satisfies · catch (e: unknown)</small></span></label></li>
+      <li class="task" data-id="P2-14"><label><input type="checkbox"><span class="tid">P2-14</span><span class="tt">Enums vs union types<small>enums emit runtime code · as const objects · this project uses unions</small></span></label></li>
+      <li class="task" data-id="P2-15"><label><input type="checkbox"><span class="tid">P2-15</span><span class="tt">Typing async code: Promise&lt;T&gt;<small>Promise.all tuples · allSettled · typed HttpError · request&lt;T&gt; honesty</small></span></label></li>
+      <li class="task project" data-id="P2-16"><label><input type="checkbox"><span class="tid">P2-16</span><span class="tt">🏁 Mini-project: convert the toolkit to TS + workflow rules<small>types.ts · generic groupBy · Result · validate unknown · @ts-expect-error tests</small></span></label></li>
     </ol>
   </section>
 
