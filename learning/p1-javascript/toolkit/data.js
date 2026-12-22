@@ -10,7 +10,7 @@ export const workItems = [
     state: "New",
     priority : 1,
     points: 5,
-    assignee: "sandeep@gmail.com",
+    assignee: "kiran.k@cubic.com",
     tags: ["ui", "reusable"]
   },
   {
@@ -20,7 +20,7 @@ export const workItems = [
     state: "Active",
     priority : 2,
     points: 3,
-    assignee: "john@gmail.com",
+    assignee: "ananya.r@cubic.com",
     tags: ["ui", "component"],
     // CompletionDate:"24/12/2026",
     // CreatedDate:"01/12/2026"
@@ -32,7 +32,7 @@ export const workItems = [
     state: "New",
     priority : 1,
     points: 5,
-    assignee: "priya@gmail.com",
+    assignee: "priya.n@cubic.com",
     tags: ["ui", "reusable"]
   },
   {
@@ -42,7 +42,7 @@ export const workItems = [
     state: "Active",
     priority : 1,
     points: 2,
-    assignee: "rahul@gmail.com",
+    assignee: "rahul.v@cubic.com",
     tags: ["authentication", "bug"]
   },
   {
@@ -52,7 +52,7 @@ export const workItems = [
     state: "New",
     priority : 2,
     points: 8,
-    assignee: "sandeep@gmail.com",
+    assignee: "kiran.k@cubic.com",
     tags: ["dashboard", "ui"]
   },
   {
@@ -72,7 +72,7 @@ export const workItems = [
     state: "Active",
     priority : 1,
     points: 0,
-    assignee: "priya@gmail.com",
+    assignee: "priya.n@cubic.com",
     tags: ["responsive", "navigation"]
   },
   {
@@ -92,7 +92,7 @@ export const workItems = [
     state: "Closed",
     priority : 2,
     points: 8,
-    assignee: "rahul@gmail.com",
+    assignee: "rahul.v@cubic.com",
     tags: ["performance", "optimization"]
   },
   {
@@ -102,7 +102,284 @@ export const workItems = [
     state: "Active",
     priority : 1,
     points: 5,
-    assignee: "alex@gmail.com",
+    assignee: "kavya.m@cubic.com",
     tags: ["profile", "ui"]
   }
 ];
+
+export const teamMembers = [
+  {
+    name: "Kiran",
+    id: 1,
+    empid: "Emp_394837",
+    email: "kiran.k@cubic.com",
+    jobtitle: "SDE1",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Bengaluru",
+    department: "Engineering",
+    joineddate: "05/05/2026"
+  },
+  {
+    name: "Ananya",
+    id: 2,
+    empid: "Emp_394838",
+    email: "ananya.r@cubic.com",
+    jobtitle: "SDE2",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Bengaluru",
+    department: "Engineering",
+    joineddate: "12/01/2025"
+  },
+  {
+    name: "Rohan",
+    id: 3,
+    empid: "Emp_394839",
+    email: "rohan.m@cubic.com",
+    jobtitle: "Senior SDE",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Hyderabad",
+    department: "Engineering",
+    joineddate: "19/08/2024"
+  },
+  {
+    name: "Priya",
+    id: 4,
+    empid: "Emp_394840",
+    email: "priya.n@cubic.com",
+    jobtitle: "QA Engineer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "meera.v@cubic.com",
+    location: "Bengaluru",
+    department: "Quality Assurance",
+    joineddate: "03/03/2025"
+  },
+  {
+    name: "Vikram",
+    id: 5,
+    empid: "Emp_394841",
+    email: "vikram.d@cubic.com",
+    jobtitle: "DevOps Engineer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Pune",
+    department: "Infrastructure",
+    joineddate: "27/11/2024"
+  },
+  {
+    name: "Sneha",
+    id: 6,
+    empid: "Emp_394842",
+    email: "sneha.p@cubic.com",
+    jobtitle: "Product Manager",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "karthik.b@cubic.com",
+    location: "Bengaluru",
+    department: "Product",
+    joineddate: "14/02/2025"
+  },
+  {
+    name: "Aditya",
+    id: 7,
+    empid: "Emp_394843",
+    email: "aditya.g@cubic.com",
+    jobtitle: "SDE1",
+    status: "On Leave",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Chennai",
+    department: "Engineering",
+    joineddate: "09/06/2026"
+  },
+  {
+    name: "Divya",
+    id: 8,
+    empid: "Emp_394844",
+    email: "divya.s@cubic.com",
+    jobtitle: "UI/UX Designer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "karthik.b@cubic.com",
+    location: "Bengaluru",
+    department: "Design",
+    joineddate: "22/09/2025"
+  },
+  {
+    name: "Nikhil",
+    id: 9,
+    empid: "Emp_394845",
+    email: "nikhil.t@cubic.com",
+    jobtitle: "Data Engineer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Hyderabad",
+    department: "Data",
+    joineddate: "15/04/2025"
+  },
+  {
+    name: "Pooja",
+    id: 10,
+    empid: "Emp_394846",
+    email: "pooja.k@cubic.com",
+    jobtitle: "SDET",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "meera.v@cubic.com",
+    location: "Bengaluru",
+    department: "Quality Assurance",
+    joineddate: "30/07/2025"
+  },
+  {
+    name: "Siddharth",
+    id: 11,
+    empid: "Emp_394847",
+    email: "siddharth.j@cubic.com",
+    jobtitle: "SDE2",
+    status: "Inactive",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Pune",
+    department: "Engineering",
+    joineddate: "11/10/2023"
+  },
+  {
+    name: "Kavya",
+    id: 12,
+    empid: "Emp_394848",
+    email: "kavya.m@cubic.com",
+    jobtitle: "Frontend Developer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Bengaluru",
+    department: "Engineering",
+    joineddate: "02/02/2026"
+  },
+  {
+    name: "Rahul",
+    id: 13,
+    empid: "Emp_394849",
+    email: "rahul.v@cubic.com",
+    jobtitle: "Backend Developer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Chennai",
+    department: "Engineering",
+    joineddate: "18/05/2025"
+  },
+  {
+    name: "Neha",
+    id: 14,
+    empid: "Emp_394850",
+    email: "neha.c@cubic.com",
+    jobtitle: "HR Specialist",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "shilpa.r@cubic.com",
+    location: "Bengaluru",
+    department: "Human Resources",
+    joineddate: "07/01/2024"
+  },
+  {
+    name: "Varun",
+    id: 15,
+    empid: "Emp_394851",
+    email: "varun.b@cubic.com",
+    jobtitle: "Cloud Engineer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Hyderabad",
+    department: "Infrastructure",
+    joineddate: "25/08/2025"
+  },
+  {
+    name: "Aishwarya",
+    id: 16,
+    empid: "Emp_394852",
+    email: "aishwarya.l@cubic.com",
+    jobtitle: "Data Analyst",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "karthik.b@cubic.com",
+    location: "Bengaluru",
+    department: "Data",
+    joineddate: "13/03/2026"
+  },
+  {
+    name: "Deepak",
+    id: 17,
+    empid: "Emp_394853",
+    email: "deepak.h@cubic.com",
+    jobtitle: "Security Engineer",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Pune",
+    department: "Security",
+    joineddate: "29/10/2024"
+  },
+  {
+    name: "Shruti",
+    id: 18,
+    empid: "Emp_394854",
+    email: "shruti.p@cubic.com",
+    jobtitle: "SDE1",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Bengaluru",
+    department: "Engineering",
+    joineddate: "01/07/2026"
+  },
+  {
+    name: "Manish",
+    id: 19,
+    empid: "Emp_394855",
+    email: "manish.k@cubic.com",
+    jobtitle: "Technical Lead",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Bengaluru",
+    department: "Engineering",
+    joineddate: "16/04/2023"
+  },
+  {
+    name: "Swathi",
+    id: 20,
+    empid: "Emp_394856",
+    email: "swathi.r@cubic.com",
+    jobtitle: "Product Designer",
+    status: "On Leave",
+    imgurl: "fakeUrl",
+    manageremail: "karthik.b@cubic.com",
+    location: "Chennai",
+    department: "Design",
+    joineddate: "20/11/2025"
+  },
+  {
+    name: "Harsh",
+    id: 21,
+    empid: "Emp_394857",
+    email: "harsh.s@cubic.com",
+    jobtitle: "SDE2",
+    status: "Active",
+    imgurl: "fakeUrl",
+    manageremail: "arun.s@cubic.com",
+    location: "Hyderabad",
+    department: "Engineering",
+    joineddate: "08/09/2025"
+  }
+];
+
