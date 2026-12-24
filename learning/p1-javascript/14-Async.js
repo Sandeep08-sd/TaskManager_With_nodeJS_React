@@ -160,6 +160,17 @@ async function main() {
 
     await parallelDownloadsWithError();
 
+    await fetchItemSummay("Bug-08")
+    .then((summary)=>{
+            console.log(`Final Summary ${summary}`)
+        }) 
+    .catch((error)=>{
+        console.log(`Error: ${error.message}`); 
+    })
+    .finally(()=>{
+    console.log(`DataBase request finished`);
+    });
+
     console.log("\nAll demonstrations completed.");
 }
 
@@ -178,6 +189,7 @@ console.log("This logs right away while download is pending.");
 //
 //Sandeep's promise() calls
 function fecthItem(itemID){
+    console.log("-------------------")
     console.log(`Fetching items please wait`);
     return new Promise((resolve,reject)=>{
         setTimeout(()=>{
@@ -185,7 +197,7 @@ function fecthItem(itemID){
                 "Bug-07":{id:10109,state:"New",title:"Login Issue"},
                 "Bug-08":{id:1021, state:"Active", title:"Button-failure"}
             }
-            const item = db[itemId]
+            const item = db[itemID]
             if(item){
                 resolve(item);
             }else{
@@ -195,10 +207,13 @@ function fecthItem(itemID){
     })
 }
 async function fetchItemSummay(itemId){
-    const item = await fecthItem(itemId)
+    const summary = await fecthItem(itemId)
     .then((item)=>{
         console.log(`Raw item recieved : ${item.id}`)
         return `${item.state} (${item.title})`;
-    });
-    .then((text)=> text.toUpperCase());
+    })
+    .then((text)=> text.toUpperCase())
+    return summary;
 }
+
+
